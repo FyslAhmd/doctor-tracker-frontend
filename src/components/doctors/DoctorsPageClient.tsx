@@ -107,15 +107,15 @@ export function DoctorsPageClient() {
     router.replace(pathname, { scroll: false });
   }, [pathname, router]);
 
-  const handleOpenCreate = () => {
+  const handleOpenCreate = useCallback(() => {
     setEditingDoctor(null);
     setFormOpen(true);
-  };
+  }, []);
 
-  const handleOpenEdit = (doctor: Doctor) => {
+  const handleOpenEdit = useCallback((doctor: Doctor) => {
     setEditingDoctor(doctor);
     setFormOpen(true);
-  };
+  }, []);
 
   const handleConfirmDelete = () => {
     if (!deletingDoctor) return;

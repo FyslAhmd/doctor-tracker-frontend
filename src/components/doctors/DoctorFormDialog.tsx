@@ -104,7 +104,10 @@ export function DoctorFormDialog({ open, onOpenChange, doctor }: DoctorFormDialo
               {...register('name')}
             />
             {errors.name ? (
-              <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
+              <span
+                role="alert"
+                className="mt-1 block text-xs font-medium text-[#c94f45] dark:text-red-400"
+              >
                 {errors.name.message}
               </span>
             ) : null}
@@ -125,7 +128,10 @@ export function DoctorFormDialog({ open, onOpenChange, doctor }: DoctorFormDialo
                 {...register('specialization')}
               />
               {errors.specialization ? (
-                <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
+                <span
+                  role="alert"
+                  className="mt-1 block text-xs font-medium text-[#c94f45] dark:text-red-400"
+                >
                   {errors.specialization.message}
                 </span>
               ) : null}
@@ -145,7 +151,10 @@ export function DoctorFormDialog({ open, onOpenChange, doctor }: DoctorFormDialo
                 {...register('hospital')}
               />
               {errors.hospital ? (
-                <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
+                <span
+                  role="alert"
+                  className="mt-1 block text-xs font-medium text-[#c94f45] dark:text-red-400"
+                >
                   {errors.hospital.message}
                 </span>
               ) : null}
@@ -168,7 +177,10 @@ export function DoctorFormDialog({ open, onOpenChange, doctor }: DoctorFormDialo
                 {...register('phone')}
               />
               {errors.phone ? (
-                <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
+                <span
+                  role="alert"
+                  className="mt-1 block text-xs font-medium text-[#c94f45] dark:text-red-400"
+                >
                   {errors.phone.message}
                 </span>
               ) : null}
@@ -189,7 +201,10 @@ export function DoctorFormDialog({ open, onOpenChange, doctor }: DoctorFormDialo
                 {...register('email')}
               />
               {errors.email ? (
-                <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
+                <span
+                  role="alert"
+                  className="mt-1 block text-xs font-medium text-[#c94f45] dark:text-red-400"
+                >
                   {errors.email.message}
                 </span>
               ) : null}

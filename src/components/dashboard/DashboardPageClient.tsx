@@ -6,6 +6,7 @@ import { useIsFetching, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { DoctorFormDialog } from '@/components/doctors/DoctorFormDialog';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { WidgetErrorBoundary } from '@/components/shared/WidgetErrorBoundary';
 import { Skeleton } from '@/components/ui/skeleton';
 import { dashboardKeys } from '@/hooks/useDashboard';
 import { DashboardKpiRow } from './DashboardKpiRow';
@@ -54,7 +55,9 @@ export function DashboardPageClient() {
         description="Welcome back. Here's what's happening across your clinical platform today."
       />
 
-      <DashboardKpiRow />
+      <WidgetErrorBoundary title="Clinical KPIs unavailable">
+        <DashboardKpiRow />
+      </WidgetErrorBoundary>
 
       <DashboardQuickActions
         onAddDoctor={() => setAddDoctorOpen(true)}
@@ -62,14 +65,22 @@ export function DashboardPageClient() {
         isRefreshing={fetchingDashboardCount > 0}
       />
 
-      <TrendChart />
+      <WidgetErrorBoundary title="Registration trends chart unavailable">
+        <TrendChart />
+      </WidgetErrorBoundary>
 
       <div className="grid gap-6 xl:grid-cols-2">
-        <PatientsPerDoctorChart />
-        <ConditionChart />
+        <WidgetErrorBoundary title="Top doctors chart unavailable">
+          <PatientsPerDoctorChart />
+        </WidgetErrorBoundary>
+        <WidgetErrorBoundary title="Conditions chart unavailable">
+          <ConditionChart />
+        </WidgetErrorBoundary>
       </div>
 
-      <SpecializationChart />
+      <WidgetErrorBoundary title="Specializations chart unavailable">
+        <SpecializationChart />
+      </WidgetErrorBoundary>
 
       <DoctorFormDialog open={addDoctorOpen} onOpenChange={setAddDoctorOpen} />
     </div>

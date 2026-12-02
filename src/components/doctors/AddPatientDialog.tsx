@@ -100,7 +100,10 @@ export function AddPatientDialog({
               {...register('name')}
             />
             {errors.name ? (
-              <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
+              <span
+                role="alert"
+                className="mt-1 block text-xs font-medium text-[#c94f45] dark:text-red-400"
+              >
                 {errors.name.message}
               </span>
             ) : null}
@@ -123,7 +126,10 @@ export function AddPatientDialog({
                 {...register('age', { valueAsNumber: true })}
               />
               {errors.age ? (
-                <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
+                <span
+                  role="alert"
+                  className="mt-1 block text-xs font-medium text-[#c94f45] dark:text-red-400"
+                >
                   {errors.age.message}
                 </span>
               ) : null}
@@ -226,7 +232,10 @@ export function AddPatientDialog({
                 {...register('phone')}
               />
               {errors.phone ? (
-                <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
+                <span
+                  role="alert"
+                  className="mt-1 block text-xs font-medium text-[#c94f45] dark:text-red-400"
+                >
                   {errors.phone.message}
                 </span>
               ) : null}
@@ -247,7 +256,10 @@ export function AddPatientDialog({
                 {...register('email')}
               />
               {errors.email ? (
-                <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
+                <span
+                  role="alert"
+                  className="mt-1 block text-xs font-medium text-[#c94f45] dark:text-red-400"
+                >
                   {errors.email.message}
                 </span>
               ) : null}
@@ -270,7 +282,10 @@ export function AddPatientDialog({
               {...register('notes')}
             />
             {errors.notes ? (
-              <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
+              <span
+                role="alert"
+                className="mt-1 block text-xs font-medium text-[#c94f45] dark:text-red-400"
+              >
                 {errors.notes.message}
               </span>
             ) : null}
