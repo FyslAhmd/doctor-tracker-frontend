@@ -36,6 +36,9 @@ const DEFAULT_VALUES: CreatePatientFormValues = {
 const INPUT_CLASS =
   'mt-1.5 h-11 w-full rounded-xl border border-input bg-[#fafafa] px-3.5 font-manrope text-sm text-foreground outline-none transition placeholder:text-muted-foreground/65 focus:border-[#5e9999] focus:bg-card aria-invalid:border-[#ff6f61] disabled:opacity-60 dark:bg-muted/70';
 
+const SELECT_TRIGGER_CLASS =
+  'mt-1.5 h-11 w-full rounded-xl border border-input bg-[#fafafa] px-3.5 font-manrope text-sm font-normal text-foreground transition focus-visible:border-[#5e9999] focus-visible:bg-card focus-visible:ring-0 disabled:opacity-60 dark:bg-muted/70';
+
 export function AddPatientDialog({
   open,
   onOpenChange,
@@ -135,7 +138,7 @@ export function AddPatientDialog({
               ) : null}
             </label>
 
-            <div className="space-y-1.5">
+            <div>
               <label
                 htmlFor="patient-gender"
                 className="block font-manrope text-sm font-medium text-[#515b60] dark:text-muted-foreground"
@@ -156,10 +159,7 @@ export function AddPatientDialog({
                       }}
                       disabled={createMutation.isPending}
                     >
-                      <SelectTrigger
-                        id="patient-gender"
-                        className="h-11 w-full rounded-xl border-input bg-[#fafafa] dark:bg-muted/70"
-                      >
+                      <SelectTrigger id="patient-gender" className={SELECT_TRIGGER_CLASS}>
                         <SelectValue>{selectedLabel}</SelectValue>
                       </SelectTrigger>
                       <SelectContent className="rounded-xl">
@@ -175,7 +175,7 @@ export function AddPatientDialog({
               />
             </div>
 
-            <div className="space-y-1.5">
+            <div>
               <label
                 htmlFor="patient-condition"
                 className="block font-manrope text-sm font-medium text-[#515b60] dark:text-muted-foreground"
@@ -196,10 +196,7 @@ export function AddPatientDialog({
                       }}
                       disabled={createMutation.isPending}
                     >
-                      <SelectTrigger
-                        id="patient-condition"
-                        className="h-11 w-full rounded-xl border-input bg-[#fafafa] dark:bg-muted/70"
-                      >
+                      <SelectTrigger id="patient-condition" className={SELECT_TRIGGER_CLASS}>
                         <SelectValue>{selectedLabel}</SelectValue>
                       </SelectTrigger>
                       <SelectContent className="rounded-xl">

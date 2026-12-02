@@ -28,6 +28,9 @@ interface EditPatientDialogProps {
 const INPUT_CLASS =
   'mt-1.5 h-11 w-full rounded-xl border border-input bg-[#fafafa] px-3.5 font-manrope text-sm text-foreground outline-none transition placeholder:text-muted-foreground/65 focus:border-[#5e9999] focus:bg-card aria-invalid:border-[#ff6f61] disabled:opacity-60 dark:bg-muted/70';
 
+const SELECT_TRIGGER_CLASS =
+  'mt-1.5 h-11 w-full rounded-xl border border-input bg-[#fafafa] px-3.5 font-manrope text-sm font-normal text-foreground transition focus-visible:border-[#5e9999] focus-visible:bg-card focus-visible:ring-0 disabled:opacity-60 dark:bg-muted/70';
+
 export function EditPatientDialog({
   open,
   onOpenChange,
@@ -138,7 +141,7 @@ export function EditPatientDialog({
             ) : null}
           </label>
 
-          <div className="space-y-1.5">
+          <div>
             <label
               htmlFor="edit-patient-doctor"
               className="block font-manrope text-sm font-medium text-[#515b60] dark:text-muted-foreground"
@@ -159,10 +162,7 @@ export function EditPatientDialog({
                     }}
                     disabled={updateMutation.isPending}
                   >
-                    <SelectTrigger
-                      id="edit-patient-doctor"
-                      className="h-11 w-full rounded-xl border-input bg-[#fafafa] dark:bg-muted/70"
-                    >
+                    <SelectTrigger id="edit-patient-doctor" className={SELECT_TRIGGER_CLASS}>
                       <SelectValue>{selectedLabel}</SelectValue>
                     </SelectTrigger>
                     <SelectContent className="rounded-xl">
@@ -177,7 +177,7 @@ export function EditPatientDialog({
               }}
             />
             {errors.doctor ? (
-              <p role="alert" className="text-xs font-medium text-[#c94f45] dark:text-red-400">
+              <p role="alert" className="mt-1 text-xs font-medium text-[#c94f45] dark:text-red-400">
                 {errors.doctor.message}
               </p>
             ) : null}
@@ -209,7 +209,7 @@ export function EditPatientDialog({
               ) : null}
             </label>
 
-            <div className="space-y-1.5">
+            <div>
               <label
                 htmlFor="edit-patient-gender"
                 className="block font-manrope text-sm font-medium text-[#515b60] dark:text-muted-foreground"
@@ -230,10 +230,7 @@ export function EditPatientDialog({
                       }}
                       disabled={updateMutation.isPending}
                     >
-                      <SelectTrigger
-                        id="edit-patient-gender"
-                        className="h-11 w-full rounded-xl border-input bg-[#fafafa] dark:bg-muted/70"
-                      >
+                      <SelectTrigger id="edit-patient-gender" className={SELECT_TRIGGER_CLASS}>
                         <SelectValue>{selectedLabel}</SelectValue>
                       </SelectTrigger>
                       <SelectContent className="rounded-xl">
@@ -249,7 +246,7 @@ export function EditPatientDialog({
               />
             </div>
 
-            <div className="space-y-1.5">
+            <div>
               <label
                 htmlFor="edit-patient-condition"
                 className="block font-manrope text-sm font-medium text-[#515b60] dark:text-muted-foreground"
@@ -270,10 +267,7 @@ export function EditPatientDialog({
                       }}
                       disabled={updateMutation.isPending}
                     >
-                      <SelectTrigger
-                        id="edit-patient-condition"
-                        className="h-11 w-full rounded-xl border-input bg-[#fafafa] dark:bg-muted/70"
-                      >
+                      <SelectTrigger id="edit-patient-condition" className={SELECT_TRIGGER_CLASS}>
                         <SelectValue>{selectedLabel}</SelectValue>
                       </SelectTrigger>
                       <SelectContent className="rounded-xl">
