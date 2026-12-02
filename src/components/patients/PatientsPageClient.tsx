@@ -9,8 +9,6 @@ import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { Pagination } from '@/components/shared/Pagination';
 import { TableSkeleton } from '@/components/shared/TableSkeleton';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { useDebounce } from '@/hooks/useDebounce';
 import { useDeletePatient, useDoctorSelectOptions, usePatients } from '@/hooks/usePatients';
 import { getApiErrorMessage } from '@/lib/api';
@@ -35,7 +33,6 @@ export function PatientsPageClient() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  // Read URL-synced state
   const page = parsePositiveInt(searchParams.get('page'), 1);
   const limit = Math.min(parsePositiveInt(searchParams.get('limit'), DEFAULT_PAGE_SIZE), 50);
   const urlSearch = searchParams.get('search') ?? '';
@@ -144,9 +141,9 @@ export function PatientsPageClient() {
         description="Browse, filter, update, and reassign patients across all registered doctors."
         actions={
           meta ? (
-            <Badge variant="secondary" className="h-8 px-3 text-xs">
+            <span className="rounded-full bg-secondary px-3.5 py-1.5 font-manrope text-xs font-semibold text-primary">
               {meta.total} {meta.total === 1 ? 'patient' : 'patients'}
-            </Badge>
+            </span>
           ) : null
         }
       />
@@ -193,14 +190,18 @@ export function PatientsPageClient() {
           }
           action={
             hasActiveFilters ? (
-              <Button variant="outline" onClick={handleClearFilters}>
+              <button
+                type="button"
+                onClick={handleClearFilters}
+                className="rounded-[14px] border border-border bg-card px-4 py-2 font-manrope text-xs font-semibold text-foreground transition-colors hover:bg-muted"
+              >
                 Clear filters
-              </Button>
+              </button>
             ) : undefined
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-border bg-card shadow-2xs">
+        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_1px_1.5px_rgba(0,0,0,0.08),0_1px_1px_rgba(0,0,0,0.05)]">
           <PatientTable
             patients={patients}
             isFetching={isFetching}

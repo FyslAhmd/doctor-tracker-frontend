@@ -9,8 +9,6 @@ import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { Pagination } from '@/components/shared/Pagination';
 import { TableSkeleton } from '@/components/shared/TableSkeleton';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { useDebounce } from '@/hooks/useDebounce';
 import { useDeleteDoctor, useDoctorFilterOptions, useDoctors } from '@/hooks/useDoctors';
 import { getApiErrorMessage } from '@/lib/api';
@@ -32,7 +30,6 @@ export function DoctorsPageClient() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  // Read URL-synced state
   const page = parsePositiveInt(searchParams.get('page'), 1);
   const limit = Math.min(parsePositiveInt(searchParams.get('limit'), DEFAULT_PAGE_SIZE), 50);
   const urlSearch = searchParams.get('search') ?? '';
@@ -54,7 +51,6 @@ export function DoctorsPageClient() {
   }
   const debouncedSearch = useDebounce(searchInput, 350);
 
-  // Modals
   const [formOpen, setFormOpen] = useState(false);
   const [editingDoctor, setEditingDoctor] = useState<Doctor | null>(null);
   const [deletingDoctor, setDeletingDoctor] = useState<Doctor | null>(null);
@@ -75,7 +71,6 @@ export function DoctorsPageClient() {
     [pathname, router, searchParams]
   );
 
-  // Push debounced search into URL (resetting to page 1)
   useEffect(() => {
     if (debouncedSearch !== urlSearch) {
       updateUrlParams({ search: debouncedSearch || undefined, page: 1 });
@@ -140,14 +135,18 @@ export function DoctorsPageClient() {
         actions={
           <div className="flex items-center gap-2.5">
             {meta ? (
-              <Badge variant="secondary" className="hidden h-8 px-3 text-xs sm:inline-flex">
+              <span className="hidden rounded-full bg-secondary px-3 py-1.5 font-manrope text-xs font-semibold text-primary sm:inline-flex">
                 {meta.total} {meta.total === 1 ? 'doctor' : 'doctors'}
-              </Badge>
+              </span>
             ) : null}
-            <Button onClick={handleOpenCreate}>
-              <Plus className="h-4 w-4" />
+            <button
+              type="button"
+              onClick={handleOpenCreate}
+              className="inline-flex h-10 items-center gap-1.5 rounded-[14px] border border-[#accbcb] bg-[#2c7b7d] px-4 font-manrope text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-[#236a6c]"
+            >
+              <Plus className="size-4" />
               <span>Add Doctor</span>
-            </Button>
+            </button>
           </div>
         }
       />
@@ -192,19 +191,27 @@ export function DoctorsPageClient() {
           }
           action={
             hasActiveFilters ? (
-              <Button variant="outline" onClick={handleClearFilters}>
+              <button
+                type="button"
+                onClick={handleClearFilters}
+                className="rounded-[14px] border border-border bg-card px-4 py-2 font-manrope text-xs font-semibold text-foreground transition-colors hover:bg-muted"
+              >
                 Clear filters
-              </Button>
+              </button>
             ) : (
-              <Button onClick={handleOpenCreate}>
-                <Plus className="h-4 w-4" />
+              <button
+                type="button"
+                onClick={handleOpenCreate}
+                className="inline-flex items-center gap-1.5 rounded-[14px] bg-[#2c7b7d] px-4 py-2 font-manrope text-xs font-semibold text-white transition-colors hover:bg-[#236a6c]"
+              >
+                <Plus className="size-4" />
                 <span>Add Doctor</span>
-              </Button>
+              </button>
             )
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-border bg-card shadow-2xs">
+        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_1px_1.5px_rgba(0,0,0,0.08),0_1px_1px_rgba(0,0,0,0.05)]">
           <DoctorTable
             doctors={doctors}
             isFetching={isFetching}

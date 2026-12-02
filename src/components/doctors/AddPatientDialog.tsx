@@ -2,19 +2,9 @@
 
 import { useEffect } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Loader2 } from 'lucide-react';
+import { Loader2, UserPlus } from 'lucide-react';
 import { Controller, useForm } from 'react-hook-form';
-import { Button } from '@/components/ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import {
   Select,
   SelectContent,
@@ -22,7 +12,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
 import { useCreateDoctorPatient } from '@/hooks/useDoctors';
 import { PATIENT_CONDITIONS, PATIENT_GENDERS } from '@/lib/constants';
 import { createPatientSchema, type CreatePatientFormValues } from '@/schemas/patient.schema';
@@ -43,6 +32,9 @@ const DEFAULT_VALUES: CreatePatientFormValues = {
   condition: 'other',
   notes: '',
 };
+
+const INPUT_CLASS =
+  'mt-1.5 h-11 w-full rounded-xl border border-input bg-[#fafafa] px-3.5 font-manrope text-sm text-foreground outline-none transition placeholder:text-muted-foreground/65 focus:border-[#5e9999] focus:bg-card aria-invalid:border-[#ff6f61] disabled:opacity-60 dark:bg-muted/70';
 
 export function AddPatientDialog({
   open,
@@ -77,53 +69,73 @@ export function AddPatientDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
-        <DialogHeader>
-          <DialogTitle>Add Patient</DialogTitle>
-          <DialogDescription>
-            Register a new patient under{' '}
-            <span className="font-medium text-foreground">{doctorName}</span>.
-          </DialogDescription>
-        </DialogHeader>
+      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border-0 bg-card p-6 text-foreground shadow-[0_20px_30px_rgba(0,0,0,0.12)] sm:max-w-lg">
+        <div className="flex items-start gap-3.5">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-[14px] bg-[#e9f3f2] text-[#27898a] dark:bg-teal-500/15 dark:text-teal-300">
+            <UserPlus className="size-5" strokeWidth={1.75} />
+          </span>
+          <div className="min-w-0">
+            <DialogTitle className="font-nunito text-xl font-bold leading-7 text-foreground">
+              Add Patient
+            </DialogTitle>
+            <DialogDescription className="mt-0.5 font-manrope text-sm text-muted-foreground">
+              Register a new patient under{' '}
+              <span className="font-semibold text-foreground">{doctorName}</span>.
+            </DialogDescription>
+          </div>
+        </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-          <div className="space-y-1.5">
-            <Label htmlFor="patient-name">Patient full name</Label>
-            <Input
+        <form onSubmit={handleSubmit(onSubmit)} className="mt-2 space-y-4" noValidate>
+          <label
+            htmlFor="patient-name"
+            className="block font-manrope text-sm font-medium text-[#515b60] dark:text-muted-foreground"
+          >
+            Patient Full Name <span className="text-[#ff6f61]">*</span>
+            <input
               id="patient-name"
               placeholder="Karim Ahmed"
               aria-invalid={Boolean(errors.name)}
               disabled={createMutation.isPending}
+              className={INPUT_CLASS}
               {...register('name')}
             />
             {errors.name ? (
-              <p role="alert" className="text-xs font-medium text-destructive">
+              <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
                 {errors.name.message}
-              </p>
+              </span>
             ) : null}
-          </div>
+          </label>
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="space-y-1.5">
-              <Label htmlFor="patient-age">Age</Label>
-              <Input
+            <label
+              htmlFor="patient-age"
+              className="block font-manrope text-sm font-medium text-[#515b60] dark:text-muted-foreground"
+            >
+              Age <span className="text-[#ff6f61]">*</span>
+              <input
                 id="patient-age"
                 type="number"
                 min={0}
                 max={120}
                 aria-invalid={Boolean(errors.age)}
                 disabled={createMutation.isPending}
+                className={INPUT_CLASS}
                 {...register('age', { valueAsNumber: true })}
               />
               {errors.age ? (
-                <p role="alert" className="text-xs font-medium text-destructive">
+                <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
                   {errors.age.message}
-                </p>
+                </span>
               ) : null}
-            </div>
+            </label>
 
             <div className="space-y-1.5">
-              <Label htmlFor="patient-gender">Gender</Label>
+              <label
+                htmlFor="patient-gender"
+                className="block font-manrope text-sm font-medium text-[#515b60] dark:text-muted-foreground"
+              >
+                Gender <span className="text-[#ff6f61]">*</span>
+              </label>
               <Controller
                 control={control}
                 name="gender"
@@ -138,10 +150,13 @@ export function AddPatientDialog({
                       }}
                       disabled={createMutation.isPending}
                     >
-                      <SelectTrigger id="patient-gender" className="h-9 w-full">
+                      <SelectTrigger
+                        id="patient-gender"
+                        className="h-11 w-full rounded-xl border-input bg-[#fafafa] dark:bg-muted/70"
+                      >
                         <SelectValue>{selectedLabel}</SelectValue>
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent className="rounded-xl">
                         {PATIENT_GENDERS.map((g) => (
                           <SelectItem key={g.value} value={g.value}>
                             {g.label}
@@ -152,15 +167,15 @@ export function AddPatientDialog({
                   );
                 }}
               />
-              {errors.gender ? (
-                <p role="alert" className="text-xs font-medium text-destructive">
-                  {errors.gender.message}
-                </p>
-              ) : null}
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="patient-condition">Condition</Label>
+              <label
+                htmlFor="patient-condition"
+                className="block font-manrope text-sm font-medium text-[#515b60] dark:text-muted-foreground"
+              >
+                Condition <span className="text-[#ff6f61]">*</span>
+              </label>
               <Controller
                 control={control}
                 name="condition"
@@ -175,10 +190,13 @@ export function AddPatientDialog({
                       }}
                       disabled={createMutation.isPending}
                     >
-                      <SelectTrigger id="patient-condition" className="h-9 w-full">
+                      <SelectTrigger
+                        id="patient-condition"
+                        className="h-11 w-full rounded-xl border-input bg-[#fafafa] dark:bg-muted/70"
+                      >
                         <SelectValue>{selectedLabel}</SelectValue>
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent className="rounded-xl">
                         {PATIENT_CONDITIONS.map((c) => (
                           <SelectItem key={c.value} value={c.value}>
                             {c.label}
@@ -189,92 +207,93 @@ export function AddPatientDialog({
                   );
                 }}
               />
-              {errors.condition ? (
-                <p role="alert" className="text-xs font-medium text-destructive">
-                  {errors.condition.message}
-                </p>
-              ) : null}
             </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label htmlFor="patient-phone">Phone number</Label>
-              <Input
+            <label
+              htmlFor="patient-phone"
+              className="block font-manrope text-sm font-medium text-[#515b60] dark:text-muted-foreground"
+            >
+              Phone Number <span className="text-[#ff6f61]">*</span>
+              <input
                 id="patient-phone"
                 type="tel"
                 placeholder="+880 1811-000000"
                 aria-invalid={Boolean(errors.phone)}
                 disabled={createMutation.isPending}
+                className={INPUT_CLASS}
                 {...register('phone')}
               />
               {errors.phone ? (
-                <p role="alert" className="text-xs font-medium text-destructive">
+                <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
                   {errors.phone.message}
-                </p>
+                </span>
               ) : null}
-            </div>
+            </label>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="patient-email">
-                Email <span className="text-xs font-normal text-muted-foreground">(optional)</span>
-              </Label>
-              <Input
+            <label
+              htmlFor="patient-email"
+              className="block font-manrope text-sm font-medium text-[#515b60] dark:text-muted-foreground"
+            >
+              Email <span className="text-xs font-normal text-muted-foreground">(optional)</span>
+              <input
                 id="patient-email"
                 type="email"
                 placeholder="patient@example.com"
                 aria-invalid={Boolean(errors.email)}
                 disabled={createMutation.isPending}
+                className={INPUT_CLASS}
                 {...register('email')}
               />
               {errors.email ? (
-                <p role="alert" className="text-xs font-medium text-destructive">
+                <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
                   {errors.email.message}
-                </p>
+                </span>
               ) : null}
-            </div>
+            </label>
           </div>
 
-          <div className="space-y-1.5">
-            <Label htmlFor="patient-notes">
-              Clinical notes{' '}
-              <span className="text-xs font-normal text-muted-foreground">(optional)</span>
-            </Label>
-            <Textarea
+          <label
+            htmlFor="patient-notes"
+            className="block font-manrope text-sm font-medium text-[#515b60] dark:text-muted-foreground"
+          >
+            Clinical Notes{' '}
+            <span className="text-xs font-normal text-muted-foreground">(optional)</span>
+            <textarea
               id="patient-notes"
               rows={3}
               placeholder="Symptoms, medications, follow-up instructions..."
               aria-invalid={Boolean(errors.notes)}
               disabled={createMutation.isPending}
+              className="mt-1.5 w-full rounded-xl border border-input bg-[#fafafa] px-3.5 py-2.5 font-manrope text-sm text-foreground outline-none transition placeholder:text-muted-foreground/65 focus:border-[#5e9999] focus:bg-card aria-invalid:border-[#ff6f61] disabled:opacity-60 dark:bg-muted/70"
               {...register('notes')}
             />
             {errors.notes ? (
-              <p role="alert" className="text-xs font-medium text-destructive">
+              <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
                 {errors.notes.message}
-              </p>
+              </span>
             ) : null}
-          </div>
+          </label>
 
-          <DialogFooter>
-            <Button
+          <div className="flex flex-col-reverse gap-2.5 border-t border-border pt-4 sm:flex-row sm:justify-end">
+            <button
               type="button"
-              variant="outline"
               onClick={() => onOpenChange(false)}
               disabled={createMutation.isPending}
+              className="w-full rounded-[14px] border border-border bg-card px-5 py-2.5 font-manrope text-sm font-semibold text-muted-foreground transition-colors hover:bg-muted disabled:opacity-50 sm:w-auto"
             >
               Cancel
-            </Button>
-            <Button type="submit" disabled={createMutation.isPending}>
-              {createMutation.isPending ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>Adding...</span>
-                </>
-              ) : (
-                'Add Patient'
-              )}
-            </Button>
-          </DialogFooter>
+            </button>
+            <button
+              type="submit"
+              disabled={createMutation.isPending}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-[14px] border border-[#accbcb] bg-[#2c7b7d] px-5 py-2.5 font-manrope text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-[#236a6c] disabled:opacity-60 sm:w-auto"
+            >
+              {createMutation.isPending ? <Loader2 className="size-4 animate-spin" /> : null}
+              <span>{createMutation.isPending ? 'Adding...' : 'Add Patient'}</span>
+            </button>
+          </div>
         </form>
       </DialogContent>
     </Dialog>

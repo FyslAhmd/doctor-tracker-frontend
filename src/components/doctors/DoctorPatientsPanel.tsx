@@ -9,8 +9,6 @@ import { Pagination } from '@/components/shared/Pagination';
 import { SearchInput } from '@/components/shared/SearchInput';
 import { ConditionBadge, GenderLabel } from '@/components/shared/StatusBadge';
 import { TableSkeleton } from '@/components/shared/TableSkeleton';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import {
   Select,
   SelectContent,
@@ -18,19 +16,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
 import { useDebounce } from '@/hooks/useDebounce';
 import { useDeleteDoctorPatient, useDoctorPatients } from '@/hooks/useDoctors';
 import { getApiErrorMessage } from '@/lib/api';
 import { DEFAULT_PAGE_SIZE, PATIENT_CONDITIONS } from '@/lib/constants';
-import { formatDate } from '@/lib/format';
+import { formatDate, getPersonInitials } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { PatientCondition } from '@/types/api';
 import type { Patient } from '@/types/patient';
@@ -86,23 +76,30 @@ export function DoctorPatientsPanel({ doctorId, doctorName }: DoctorPatientsPane
     <section aria-labelledby="doctor-patients-heading" className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2.5">
-          <h2 id="doctor-patients-heading" className="text-lg font-semibold tracking-tight">
+          <h2
+            id="doctor-patients-heading"
+            className="font-nunito text-xl font-semibold tracking-tight text-foreground"
+          >
             Assigned Patients
           </h2>
           {meta ? (
-            <Badge variant="secondary" className="text-xs">
+            <span className="rounded-full bg-secondary px-2.5 py-0.5 font-manrope text-xs font-semibold text-primary">
               {meta.total}
-            </Badge>
+            </span>
           ) : null}
         </div>
 
-        <Button onClick={() => setAddOpen(true)}>
-          <Plus className="h-4 w-4" />
+        <button
+          type="button"
+          onClick={() => setAddOpen(true)}
+          className="inline-flex h-10 items-center gap-1.5 self-start rounded-[14px] border border-[#accbcb] bg-[#2c7b7d] px-4 font-manrope text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-[#236a6c] sm:self-auto"
+        >
+          <Plus className="size-4" />
           <span>Add Patient</span>
-        </Button>
+        </button>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-3 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-3.5 shadow-[0_4px_6px_rgba(0,0,0,0.05)] sm:flex-row sm:items-center">
         <SearchInput
           value={searchInput}
           onChange={(val) => {
@@ -121,10 +118,13 @@ export function DoctorPatientsPanel({ doctorId, doctorName }: DoctorPatientsPane
             setPage(1);
           }}
         >
-          <SelectTrigger aria-label="Filter by condition" className="h-9 w-full sm:w-48">
+          <SelectTrigger
+            aria-label="Filter by condition"
+            className="h-10 w-full rounded-[14px] border-border bg-muted px-3 font-manrope text-[13px] sm:w-48"
+          >
             <SelectValue>{selectedConditionLabel}</SelectValue>
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className="rounded-xl">
             <SelectItem value={ALL_VALUE}>All conditions</SelectItem>
             {PATIENT_CONDITIONS.map((item) => (
               <SelectItem key={item.value} value={item.value}>
@@ -135,10 +135,14 @@ export function DoctorPatientsPanel({ doctorId, doctorName }: DoctorPatientsPane
         </Select>
 
         {hasFilters ? (
-          <Button variant="ghost" size="sm" onClick={handleClearFilters} className="h-9">
-            <RotateCcw className="h-3.5 w-3.5" />
+          <button
+            type="button"
+            onClick={handleClearFilters}
+            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[12px] border border-border bg-card px-3 font-manrope text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            <RotateCcw className="size-3.5" />
             <span>Clear</span>
-          </Button>
+          </button>
         ) : null}
       </div>
 
@@ -161,119 +165,153 @@ export function DoctorPatientsPanel({ doctorId, doctorName }: DoctorPatientsPane
           }
           action={
             hasFilters ? (
-              <Button variant="outline" onClick={handleClearFilters}>
+              <button
+                type="button"
+                onClick={handleClearFilters}
+                className="rounded-[14px] border border-border bg-card px-4 py-2 font-manrope text-xs font-semibold text-foreground hover:bg-muted"
+              >
                 Clear filters
-              </Button>
+              </button>
             ) : (
-              <Button onClick={() => setAddOpen(true)}>
-                <Plus className="h-4 w-4" />
+              <button
+                type="button"
+                onClick={() => setAddOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-[14px] bg-[#2c7b7d] px-4 py-2 font-manrope text-xs font-semibold text-white hover:bg-[#236a6c]"
+              >
+                <Plus className="size-4" />
                 <span>Add Patient</span>
-              </Button>
+              </button>
             )
           }
         />
       ) : (
         <div
           className={cn(
-            'overflow-hidden rounded-xl border border-border bg-card shadow-2xs transition-opacity',
+            'overflow-hidden rounded-2xl border border-border bg-card shadow-[0_1px_1.5px_rgba(0,0,0,0.08)] transition-opacity',
             isFetching ? 'opacity-65' : 'opacity-100'
           )}
         >
           {/* Desktop Table */}
           <div className="hidden overflow-x-auto md:block">
-            <Table>
-              <TableHeader>
-                <TableRow className="bg-muted/40 hover:bg-muted/40">
-                  <TableHead className="pl-4">Patient</TableHead>
-                  <TableHead>Age / Gender</TableHead>
-                  <TableHead>Condition</TableHead>
-                  <TableHead>Contact</TableHead>
-                  <TableHead>Registered</TableHead>
-                  <TableHead className="pr-4 text-right">Action</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
+            <table className="w-full border-separate border-spacing-0 text-left">
+              <thead className="bg-muted">
+                <tr className="h-14">
+                  <th className="px-5 font-nunito text-sm font-semibold text-muted-foreground">
+                    Patient
+                  </th>
+                  <th className="px-4 font-nunito text-sm font-semibold text-muted-foreground">
+                    Age / Gender
+                  </th>
+                  <th className="px-4 font-nunito text-sm font-semibold text-muted-foreground">
+                    Condition
+                  </th>
+                  <th className="px-4 font-nunito text-sm font-semibold text-muted-foreground">
+                    Contact
+                  </th>
+                  <th className="px-4 font-nunito text-sm font-semibold text-muted-foreground">
+                    Registered
+                  </th>
+                  <th className="px-5 text-right font-nunito text-sm font-semibold text-muted-foreground">
+                    Action
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
                 {patients.map((patient) => (
-                  <TableRow key={patient._id}>
-                    <TableCell className="pl-4">
-                      <div>
-                        <p className="font-medium text-foreground">{patient.name}</p>
-                        {patient.notes ? (
-                          <p className="max-w-[260px] truncate text-xs text-muted-foreground">
-                            {patient.notes}
+                  <tr
+                    key={patient._id}
+                    className="transition-colors hover:bg-[#fbfdfc] dark:hover:bg-muted/35"
+                  >
+                    <td className="border-t border-border/70 px-5 py-4">
+                      <div className="flex items-center gap-3">
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary font-nunito text-xs font-bold text-primary">
+                          {getPersonInitials(patient.name)}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate font-nunito text-sm font-semibold text-foreground">
+                            {patient.name}
                           </p>
-                        ) : null}
+                          {patient.notes ? (
+                            <p className="max-w-65 truncate font-manrope text-xs text-muted-foreground">
+                              {patient.notes}
+                            </p>
+                          ) : null}
+                        </div>
                       </div>
-                    </TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
+                    </td>
+                    <td className="border-t border-border/70 px-4 py-4 font-manrope text-sm text-muted-foreground">
                       {patient.age} yrs · <GenderLabel gender={patient.gender} />
-                    </TableCell>
-                    <TableCell>
+                    </td>
+                    <td className="border-t border-border/70 px-4 py-4">
                       <ConditionBadge condition={patient.condition} />
-                    </TableCell>
-                    <TableCell className="text-xs text-muted-foreground">
-                      <p>{patient.phone}</p>
+                    </td>
+                    <td className="border-t border-border/70 px-4 py-4 font-manrope text-xs text-muted-foreground">
+                      <p className="text-foreground">{patient.phone}</p>
                       {patient.email ? <p className="truncate">{patient.email}</p> : null}
-                    </TableCell>
-                    <TableCell className="text-xs text-muted-foreground">
+                    </td>
+                    <td className="border-t border-border/70 px-4 py-4 font-manrope text-xs text-muted-foreground">
                       {formatDate(patient.createdAt)}
-                    </TableCell>
-                    <TableCell className="pr-4 text-right">
-                      <Button
-                        variant="ghost"
-                        size="sm"
+                    </td>
+                    <td className="border-t border-border/70 px-5 py-4 text-right">
+                      <button
+                        type="button"
                         onClick={() => setDeletingPatient(patient)}
-                        className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
                         aria-label={`Remove ${patient.name}`}
+                        title="Remove patient"
+                        className="inline-flex size-8 items-center justify-center rounded-[10px] border border-border bg-card text-muted-foreground transition-colors hover:border-[#fee2e2] hover:bg-[#fef2f2] hover:text-[#dc2626] dark:hover:bg-red-500/15 dark:hover:text-red-400"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
-                        <span>Remove</span>
-                      </Button>
-                    </TableCell>
-                  </TableRow>
+                        <Trash2 aria-hidden="true" className="size-3.5" strokeWidth={1.8} />
+                      </button>
+                    </td>
+                  </tr>
                 ))}
-              </TableBody>
-            </Table>
+              </tbody>
+            </table>
           </div>
 
           {/* Mobile Cards */}
-          <div className="divide-y divide-border/70 md:hidden">
+          <div className="divide-y divide-border md:hidden">
             {patients.map((patient) => (
-              <div key={patient._id} className="space-y-2.5 p-4">
+              <article key={patient._id} className="space-y-2.5 p-4">
                 <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="truncate font-semibold text-foreground">{patient.name}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {patient.age} yrs · <GenderLabel gender={patient.gender} />
-                    </p>
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary font-nunito text-xs font-bold text-primary">
+                      {getPersonInitials(patient.name)}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate font-nunito text-sm font-semibold text-foreground">
+                        {patient.name}
+                      </p>
+                      <p className="font-manrope text-xs text-muted-foreground">
+                        {patient.age} yrs · <GenderLabel gender={patient.gender} />
+                      </p>
+                    </div>
                   </div>
                   <ConditionBadge condition={patient.condition} />
                 </div>
 
-                <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <Phone className="h-3.5 w-3.5 shrink-0" />
-                  <span>{patient.phone}</span>
+                <div className="rounded-[12px] bg-muted px-3 py-2 text-xs text-muted-foreground">
+                  <p className="flex items-center gap-1.5 text-foreground">
+                    <Phone className="size-3.5 shrink-0 text-primary" />
+                    <span>{patient.phone}</span>
+                  </p>
+                  {patient.notes ? <p className="mt-1 line-clamp-2">{patient.notes}</p> : null}
                 </div>
 
-                {patient.notes ? (
-                  <p className="line-clamp-2 text-xs text-muted-foreground">{patient.notes}</p>
-                ) : null}
-
-                <div className="flex items-center justify-between pt-1">
-                  <span className="text-[11px] text-muted-foreground">
+                <div className="flex items-center justify-between pt-0.5">
+                  <span className="font-manrope text-xs text-muted-foreground">
                     Registered {formatDate(patient.createdAt)}
                   </span>
-                  <Button
-                    variant="ghost"
-                    size="sm"
+                  <button
+                    type="button"
                     onClick={() => setDeletingPatient(patient)}
-                    className="text-destructive hover:bg-destructive/10"
+                    aria-label={`Remove ${patient.name}`}
+                    className="flex size-8 items-center justify-center rounded-[10px] border border-border bg-card text-[#dc2626] hover:bg-[#fef2f2]"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
-                    <span>Remove</span>
-                  </Button>
+                    <Trash2 className="size-3.5" />
+                  </button>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
 

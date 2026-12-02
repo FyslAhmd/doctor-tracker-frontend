@@ -2,8 +2,6 @@
 
 import { RotateCcw } from 'lucide-react';
 import { SearchInput } from '@/components/shared/SearchInput';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import {
   Select,
   SelectContent,
@@ -44,6 +42,9 @@ interface DoctorFiltersProps {
 
 const ALL_VALUE = '__all__';
 
+const SELECT_TRIGGER_CLASS =
+  'h-10 w-full rounded-[14px] border-border bg-muted px-3 font-manrope text-[13px] text-foreground transition-colors hover:border-[#accbcb]';
+
 export function DoctorFilters({
   search,
   onSearchChange,
@@ -65,7 +66,7 @@ export function DoctorFilters({
     SORT_OPTIONS.find((opt) => opt.value === sortValue)?.label ?? 'Newest first';
 
   return (
-    <div className="space-y-3 rounded-xl border border-border bg-card p-4 shadow-2xs">
+    <div className="space-y-3.5 rounded-2xl border border-border bg-card p-4 shadow-[0_4px_6px_rgba(0,0,0,0.06)]">
       <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
         <SearchInput
           value={search}
@@ -79,10 +80,10 @@ export function DoctorFilters({
           value={specialization || ALL_VALUE}
           onValueChange={(val) => onSpecializationChange(!val || val === ALL_VALUE ? '' : val)}
         >
-          <SelectTrigger aria-label="Filter by specialization" className="h-9 w-full">
+          <SelectTrigger aria-label="Filter by specialization" className={SELECT_TRIGGER_CLASS}>
             <SelectValue>{specialization || 'All specializations'}</SelectValue>
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className="rounded-xl">
             <SelectItem value={ALL_VALUE}>All specializations</SelectItem>
             {(options?.specializations ?? []).map((spec) => (
               <SelectItem key={spec} value={spec}>
@@ -96,10 +97,10 @@ export function DoctorFilters({
           value={hospital || ALL_VALUE}
           onValueChange={(val) => onHospitalChange(!val || val === ALL_VALUE ? '' : val)}
         >
-          <SelectTrigger aria-label="Filter by hospital" className="h-9 w-full">
+          <SelectTrigger aria-label="Filter by hospital" className={SELECT_TRIGGER_CLASS}>
             <SelectValue>{hospital || 'All hospitals'}</SelectValue>
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className="rounded-xl">
             <SelectItem value={ALL_VALUE}>All hospitals</SelectItem>
             {(options?.hospitals ?? []).map((hosp) => (
               <SelectItem key={hosp} value={hosp}>
@@ -110,32 +111,38 @@ export function DoctorFilters({
         </Select>
       </div>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-col gap-3 border-t border-border/60 pt-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-2.5">
           <div className="flex items-center gap-1.5">
-            <label htmlFor="doctors-date-from" className="text-xs text-muted-foreground">
+            <label
+              htmlFor="doctors-date-from"
+              className="font-manrope text-xs font-medium text-muted-foreground"
+            >
               From
             </label>
-            <Input
+            <input
               id="doctors-date-from"
               type="date"
               value={dateFrom}
               max={dateTo || undefined}
               onChange={(e) => onDateFromChange(e.target.value)}
-              className="h-8 w-auto text-xs"
+              className="h-9 rounded-[12px] border border-border bg-muted px-2.5 font-manrope text-xs text-foreground outline-none transition focus:border-[#5e9999] focus:bg-card"
             />
           </div>
           <div className="flex items-center gap-1.5">
-            <label htmlFor="doctors-date-to" className="text-xs text-muted-foreground">
+            <label
+              htmlFor="doctors-date-to"
+              className="font-manrope text-xs font-medium text-muted-foreground"
+            >
               To
             </label>
-            <Input
+            <input
               id="doctors-date-to"
               type="date"
               value={dateTo}
               min={dateFrom || undefined}
               onChange={(e) => onDateToChange(e.target.value)}
-              className="h-8 w-auto text-xs"
+              className="h-9 rounded-[12px] border border-border bg-muted px-2.5 font-manrope text-xs text-foreground outline-none transition focus:border-[#5e9999] focus:bg-card"
             />
           </div>
         </div>
@@ -147,10 +154,14 @@ export function DoctorFilters({
               if (val) onSortChange(val as DoctorSortOption);
             }}
           >
-            <SelectTrigger size="sm" aria-label="Sort doctors" className="h-8 w-41.25">
+            <SelectTrigger
+              size="sm"
+              aria-label="Sort doctors"
+              className="h-9 w-42.5 rounded-[12px] border-border bg-muted font-manrope text-xs"
+            >
               <SelectValue>{currentSortLabel}</SelectValue>
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="rounded-xl">
               {SORT_OPTIONS.map((opt) => (
                 <SelectItem key={opt.value} value={opt.value}>
                   {opt.label}
@@ -160,10 +171,14 @@ export function DoctorFilters({
           </Select>
 
           {hasActiveFilters ? (
-            <Button variant="ghost" size="sm" onClick={onClearFilters} className="h-8">
-              <RotateCcw className="h-3.5 w-3.5" />
+            <button
+              type="button"
+              onClick={onClearFilters}
+              className="inline-flex h-9 items-center gap-1.5 rounded-[12px] border border-border bg-card px-3 font-manrope text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              <RotateCcw className="size-3.5" />
               <span>Clear filters</span>
-            </Button>
+            </button>
           ) : null}
         </div>
       </div>
