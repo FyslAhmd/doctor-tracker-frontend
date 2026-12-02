@@ -36,6 +36,10 @@ export const metadata: Metadata = {
   },
   description:
     'Secure healthcare administrative platform to manage doctors, patients, and clinical analytics.',
+  icons: {
+    icon: '/Logo2.png',
+    apple: '/Logo2.png',
+  },
 };
 
 interface RootLayoutProps {

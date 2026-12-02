@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Activity, LogOut } from 'lucide-react';
+import { LogOut } from 'lucide-react';
+import { BrandLogo } from '@/components/shared/BrandLogo';
 import { useLogout } from '@/hooks/useAuth';
-import { APP_NAME } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/stores/authStore';
 import { isNavItemActive, NAV_ITEMS } from './navItems';
@@ -42,24 +42,8 @@ export function Sidebar({ onNavigate, className }: SidebarProps) {
       )}
     >
       {/* Brand Lockup */}
-      <div className="relative flex h-22 shrink-0 items-center gap-3 px-6">
-        <Link
-          href="/dashboard"
-          onClick={onNavigate}
-          className="flex items-center gap-3 outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xl"
-        >
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-[0_4px_10px_rgba(47,125,126,0.2)]">
-            <Activity className="size-5" strokeWidth={2.1} />
-          </span>
-          <div className="min-w-0 leading-tight">
-            <p className="truncate font-nunito text-base font-bold tracking-tight text-foreground">
-              {APP_NAME}
-            </p>
-            <p className="truncate font-manrope text-[11px] font-medium text-muted-foreground">
-              Clinical Admin
-            </p>
-          </div>
-        </Link>
+      <div className="relative flex h-28 shrink-0 items-center justify-center px-6">
+        <BrandLogo href="/dashboard" size={92} onClick={onNavigate} />
         <span
           aria-hidden="true"
           className="absolute right-6 bottom-0 left-6 h-px bg-linear-to-r from-transparent via-border to-transparent"

@@ -2,21 +2,11 @@
 
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  Activity,
-  ChevronLeft,
-  ChevronRight,
-  Eye,
-  EyeOff,
-  Loader2,
-  ShieldCheck,
-  Sparkles,
-  Star,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, Eye, EyeOff, Loader2, Star } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
+import { BrandLogo } from '@/components/shared/BrandLogo';
 import { useLogin } from '@/hooks/useAuth';
-import { APP_NAME } from '@/lib/constants';
 import { loginSchema, type LoginFormValues } from '@/schemas/auth.schema';
 
 const DEMO_EMAIL = 'admin@doctortracker.com';
@@ -99,19 +89,9 @@ export function LoginForm() {
 
   return (
     <main className="relative flex min-h-dvh flex-col bg-background text-foreground xl:flex-row">
-      {/* Top-left brand emblem */}
-      <div className="z-20 flex items-center gap-2.5 px-6 pt-6 sm:px-8 xl:absolute xl:top-8 xl:left-12 xl:p-0">
-        <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-[0_4px_10px_rgba(47,125,126,0.22)]">
-          <Activity className="size-5" strokeWidth={2.1} />
-        </span>
-        <div className="leading-tight">
-          <span className="block font-nunito text-base font-bold tracking-tight text-foreground">
-            {APP_NAME}
-          </span>
-          <span className="block font-manrope text-[11px] font-medium text-muted-foreground">
-            Clinical Admin Portal
-          </span>
-        </div>
+      {/* Top-left brand logo */}
+      <div className="z-20 flex items-center px-6 pt-5 sm:px-8 xl:absolute xl:top-6 xl:left-12 xl:p-0">
+        <BrandLogo size={92} className="max-sm:scale-85 max-sm:origin-left" />
       </div>
 
       {/* Left Column — Borderless Editorial Form */}
@@ -214,7 +194,6 @@ export function LoginForm() {
           <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-border bg-muted px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
               <p className="flex items-center gap-1.5 font-nunito text-xs font-bold tracking-wide text-foreground uppercase">
-                <ShieldCheck className="size-3.5 text-primary" />
                 Demo Admin Account
               </p>
               <p className="mt-0.5 truncate font-manrope text-xs text-muted-foreground">
@@ -227,7 +206,6 @@ export function LoginForm() {
               disabled={loginMutation.isPending}
               className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#accbcb] bg-card px-3.5 py-2 font-manrope text-xs font-semibold text-primary shadow-2xs transition-colors hover:bg-secondary disabled:opacity-50"
             >
-              <Sparkles className="size-3.5" />
               <span>Fill Demo</span>
             </button>
           </div>
@@ -258,12 +236,6 @@ export function LoginForm() {
               fillOpacity="0.1"
             />
           </svg>
-
-          {/* Top subtle badge */}
-          <div className="relative z-10 inline-flex items-center gap-2 rounded-full border border-[#d5e5e5] bg-white/80 px-3.5 py-1.5 font-manrope text-xs font-semibold text-[#2f7d7e] backdrop-blur-xs dark:border-border dark:bg-card/70 dark:text-primary">
-            <span className="size-2 rounded-full bg-[#45ad56]" />
-            <span>Secure Healthcare Administration</span>
-          </div>
 
           {/* Center Testimonial Carousel */}
           {slide ? (
@@ -340,19 +312,6 @@ export function LoginForm() {
               </div>
             </div>
           ) : null}
-
-          {/* Bottom feature trust pills */}
-          <div className="relative z-10 flex flex-wrap items-center justify-center gap-2.5 font-manrope text-xs font-medium text-[#515b60] dark:text-muted-foreground">
-            <span className="rounded-full bg-white/75 px-3 py-1 backdrop-blur-xs dark:bg-card/70">
-              httpOnly JWT Security
-            </span>
-            <span className="rounded-full bg-white/75 px-3 py-1 backdrop-blur-xs dark:bg-card/70">
-              Indexed MongoDB Queries
-            </span>
-            <span className="rounded-full bg-white/75 px-3 py-1 backdrop-blur-xs dark:bg-card/70">
-              Real-Time Clinical KPIs
-            </span>
-          </div>
         </div>
       </aside>
     </main>
