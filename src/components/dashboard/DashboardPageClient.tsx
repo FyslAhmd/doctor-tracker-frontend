@@ -37,7 +37,6 @@ const SpecializationChart = dynamic(
 export function DashboardPageClient() {
   const [addDoctorOpen, setAddDoctorOpen] = useState(false);
 
-
   return (
     <div className="space-y-8">
       <PageHeader

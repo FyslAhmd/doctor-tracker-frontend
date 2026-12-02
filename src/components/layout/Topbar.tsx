@@ -71,7 +71,6 @@ export function Topbar() {
           {pageTitle}
         </p>
 
-        {/* Warm blush quick-jump search bar (matching Bright Horizons header) */}
         <form onSubmit={handleQuickSearch} className="hidden w-full max-w-md md:block">
           <label className="flex h-10 w-full items-center gap-2 rounded-xl border border-[#fce9e3] bg-[#fbf6f4] px-3.5 transition-colors focus-within:border-[#accbcb] focus-within:bg-card dark:border-border dark:bg-muted">
             <Search aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />

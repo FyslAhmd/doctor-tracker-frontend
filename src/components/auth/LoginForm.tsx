@@ -23,7 +23,7 @@ interface ClinicalHighlight {
 const CLINICAL_HIGHLIGHTS: readonly ClinicalHighlight[] = [
   {
     quote:
-      '“Tracking physician caseloads and patient registrations used to mean juggling disconnected spreadsheets. Now our administrators see indexed directories, condition distributions, and live 30-day trends in a single calm workspace.”',
+      '“Keeping track of doctor caseloads and new admissions used to mean reconciling spreadsheets at the end of every shift. Having every physician directory and patient breakdown in one place makes morning briefings much smoother.”',
     author: 'Dr. Ayesha Rahman',
     role: 'Chief Medical Coordinator',
     initials: 'AR',
@@ -31,7 +31,7 @@ const CLINICAL_HIGHLIGHTS: readonly ClinicalHighlight[] = [
   },
   {
     quote:
-      '“Server-side filtering and instant patient reassignment save our operations team hours every week. Every doctor profile stays cleanly synchronized with their assigned patient count.”',
+      '“When a specialist is on leave, transferring patients to another doctor takes seconds and both caseload totals update immediately. Our coordination desk no longer has to double-check records by hand.”',
     author: 'Dr. Tanvir Hasan',
     role: 'Hospital Operations Lead',
     initials: 'TH',
@@ -39,11 +39,11 @@ const CLINICAL_HIGHLIGHTS: readonly ClinicalHighlight[] = [
   },
   {
     quote:
-      '“From daily intake curves to specialization capacity, the analytics dashboard turns raw MongoDB clinical records into clear, actionable insights without slowing down the team.”',
+      '“Seeing weekly patient intake alongside department workload helps us spot busy units early and balance referrals across hospitals before queues build up.”',
     author: 'Nadia Karim',
-    role: 'Clinical Data Administrator',
+    role: 'Clinical Operations Manager',
     initials: 'NK',
-    meta: ['Healthcare Analytics', 'United Hospital', 'Real-time KPIs'],
+    meta: ['Outpatient Services', 'United Hospital', 'Daily Reporting'],
   },
 ] as const;
 

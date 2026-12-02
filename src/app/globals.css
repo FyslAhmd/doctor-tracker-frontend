@@ -52,7 +52,6 @@
 }
 
 :root {
-  /* Bright Horizons warm cream + deep clinical teal + soft sage & blush palette */
   --background: #fffdf8;
   --foreground: #263238;
   --card: #ffffff;
@@ -85,17 +84,6 @@
   --sidebar-accent-foreground: #1e282d;
   --sidebar-border: #f6f4f4;
   --sidebar-ring: #5e9999;
-
-  /* Custom theme tokens for subtle elevated surfaces */
-  --bh-teal: #2f7d7e;
-  --bh-teal-hover: #236a6c;
-  --bh-teal-soft: #e9f3f2;
-  --bh-sage-panel: #e9f1ee;
-  --bh-sage-well: #f4f8f6;
-  --bh-blush: #fce9e3;
-  --bh-coral: #ff6f61;
-  --bh-ink-body: #515b60;
-  --bh-ink-muted: #7d8488;
 }
 
 .dark {
@@ -130,16 +118,6 @@
   --sidebar-accent-foreground: #fce9e3;
   --sidebar-border: rgba(255, 255, 255, 0.07);
   --sidebar-ring: #3ca2a3;
-
-  --bh-teal: #3ca2a3;
-  --bh-teal-hover: #338c8d;
-  --bh-teal-soft: #1a3335;
-  --bh-sage-panel: #172729;
-  --bh-sage-well: #1b2a2e;
-  --bh-blush: #3a2924;
-  --bh-coral: #ff857a;
-  --bh-ink-body: #c7d4d8;
-  --bh-ink-muted: #8fa3ac;
 }
 
 @layer base {

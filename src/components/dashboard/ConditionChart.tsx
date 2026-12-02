@@ -84,7 +84,6 @@ export function ConditionChart() {
       heightClassName="h-auto min-h-[350px]"
     >
       <div className="grid items-center gap-6 sm:grid-cols-[220px_minmax(0,1fr)]">
-        {/* Donut chart with elevated white center cutout (matching Bright Horizons) */}
         <div className="relative mx-auto size-52.5 w-full max-w-55">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
@@ -119,7 +118,6 @@ export function ConditionChart() {
           </div>
         </div>
 
-        {/* Progress-bar legend breakdown (matching membership-distribution.tsx) */}
         <ul aria-label="Condition breakdown legend" className="space-y-3">
           {items.map((item) => {
             const color = CONDITION_COLORS[item.condition] ?? '#9ab0a9';
