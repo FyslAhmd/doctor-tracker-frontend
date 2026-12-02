@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
+import { DashboardShell } from '@/components/layout/DashboardShell';
 
 interface DashboardLayoutProps {
   children: ReactNode;
 }
 
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
-  return <div className="min-h-screen bg-background">{children}</div>;
+  return <DashboardShell>{children}</DashboardShell>;
 }

@@ -1,12 +1,22 @@
+import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { LoginForm } from '@/components/auth/LoginForm';
+import { Skeleton } from '@/components/ui/skeleton';
+
+export const metadata: Metadata = {
+  title: 'Sign In',
+};
+
+function LoginFormFallback() {
+  return <Skeleton className="h-[420px] w-full max-w-md rounded-2xl" />;
+}
+
 export default function LoginPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
-      <div className="w-full max-w-md rounded-xl border bg-card p-6 shadow-sm">
-        <h1 className="text-xl font-semibold tracking-tight">Doctor Tracker Login</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Authentication flow will be implemented in Phase 7.
-        </p>
-      </div>
+    <main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-background via-background to-accent/30 px-4 py-10">
+      <Suspense fallback={<LoginFormFallback />}>
+        <LoginForm />
+      </Suspense>
     </main>
   );
 }
