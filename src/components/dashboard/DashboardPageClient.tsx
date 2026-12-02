@@ -1,11 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+import { useIsFetching, useQueryClient } from '@tanstack/react-query';
+import { Plus, RefreshCw } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { DoctorFormDialog } from '@/components/doctors/DoctorFormDialog';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { WidgetErrorBoundary } from '@/components/shared/WidgetErrorBoundary';
 import { Skeleton } from '@/components/ui/skeleton';
+import { dashboardKeys } from '@/hooks/useDashboard';
+import { cn } from '@/lib/utils';
 import { DashboardKpiRow } from './DashboardKpiRow';
 
 const TrendChart = dynamic(() => import('./TrendChart').then((mod) => mod.TrendChart), {
@@ -36,12 +40,44 @@ const SpecializationChart = dynamic(
 
 export function DashboardPageClient() {
   const [addDoctorOpen, setAddDoctorOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const fetchingCount = useIsFetching({ queryKey: dashboardKeys.all });
+  const isRefreshing = fetchingCount > 0;
+
+  const handleRefresh = useCallback(() => {
+    void queryClient.invalidateQueries({ queryKey: dashboardKeys.all });
+  }, [queryClient]);
 
   return (
     <div className="space-y-8">
       <PageHeader
         title="Dashboard"
-        description="Welcome back. Here's what's happening across your clinical platform today."
+        description="Overview of doctors, patient caseloads, and recent registrations."
+        actions={
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={handleRefresh}
+              disabled={isRefreshing}
+              aria-label="Refresh dashboard data"
+              className="inline-flex h-10 items-center gap-1.5 rounded-[14px] border border-border bg-card px-3.5 font-manrope text-sm font-medium text-foreground shadow-2xs transition-colors hover:border-[#accbcb] hover:bg-muted disabled:opacity-60"
+            >
+              <RefreshCw
+                aria-hidden="true"
+                className={cn('size-4 text-muted-foreground', isRefreshing && 'animate-spin')}
+              />
+              <span>Refresh</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setAddDoctorOpen(true)}
+              className="inline-flex h-10 items-center gap-1.5 rounded-[14px] border border-[#accbcb] bg-[#2c7b7d] px-4 font-manrope text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-[#236a6c]"
+            >
+              <Plus aria-hidden="true" className="size-4" />
+              <span>Add Doctor</span>
+            </button>
+          </div>
+        }
       />
 
       <WidgetErrorBoundary title="Clinical KPIs unavailable">

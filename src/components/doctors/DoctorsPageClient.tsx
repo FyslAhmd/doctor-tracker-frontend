@@ -131,7 +131,7 @@ export function DoctorsPageClient() {
     <div className="space-y-6">
       <PageHeader
         title="Doctors"
-        description="Manage registered physicians, filter by specialization or hospital, and view assigned patients."
+        description="Directory of physicians across hospitals and specializations."
         actions={
           <div className="flex items-center gap-2.5">
             {meta ? (

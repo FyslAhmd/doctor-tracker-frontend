@@ -138,7 +138,7 @@ export function PatientsPageClient() {
     <div className="space-y-6">
       <PageHeader
         title="Patients"
-        description="Browse, filter, update, and reassign patients across all registered doctors."
+        description="All registered patients across assigned physicians."
         actions={
           meta ? (
             <span className="rounded-full bg-secondary px-3.5 py-1.5 font-manrope text-xs font-semibold text-primary">

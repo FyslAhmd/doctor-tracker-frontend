@@ -7,9 +7,7 @@ export default function Loading() {
         <BrandLogo size={76} />
         <div className="flex items-center gap-2.5">
           <div className="size-5 animate-spin rounded-full border-2 border-primary/25 border-t-primary" />
-          <p className="font-manrope text-sm font-medium text-muted-foreground">
-            Loading workspace...
-          </p>
+          <p className="font-manrope text-sm font-medium text-muted-foreground">Loading...</p>
         </div>
       </div>
     </div>

@@ -100,7 +100,7 @@ export function LoginForm() {
               Welcome Back
             </h1>
             <p className="mx-auto mt-1.5 max-w-85 font-manrope text-sm leading-5.5 text-muted-foreground">
-              Enter your credentials below to access your clinical operations workspace.
+              Sign in to manage doctors, patients, and clinic activity.
             </p>
           </div>
 
