@@ -7,9 +7,12 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-nunito: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-manrope: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-lora: var(--font-lora), Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,74 +52,94 @@
 }
 
 :root {
-  --background: oklch(0.985 0.002 247.858);
-  --foreground: oklch(0.145 0.015 250);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0.015 250);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0.015 250);
-  /* Healthcare teal primary */
-  --primary: oklch(0.52 0.13 195);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.955 0.012 200);
-  --secondary-foreground: oklch(0.24 0.04 200);
-  --muted: oklch(0.96 0.005 240);
-  --muted-foreground: oklch(0.48 0.015 250);
-  --accent: oklch(0.945 0.025 195);
-  --accent-foreground: oklch(0.24 0.06 195);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.91 0.006 240);
-  --input: oklch(0.91 0.006 240);
-  --ring: oklch(0.52 0.13 195);
-  /* Harmonious healthcare chart palette */
-  --chart-1: oklch(0.55 0.14 195);
-  --chart-2: oklch(0.58 0.15 245);
-  --chart-3: oklch(0.64 0.15 155);
-  --chart-4: oklch(0.72 0.15 70);
-  --chart-5: oklch(0.62 0.17 340);
+  /* Bright Horizons warm cream + deep clinical teal + soft sage & blush palette */
+  --background: #fffdf8;
+  --foreground: #263238;
+  --card: #ffffff;
+  --card-foreground: #263238;
+  --popover: #ffffff;
+  --popover-foreground: #263238;
+  --primary: #2f7d7e;
+  --primary-foreground: #ffffff;
+  --secondary: #edf6f2;
+  --secondary-foreground: #2f7d7e;
+  --muted: #f4f8f6;
+  --muted-foreground: #607d8b;
+  --accent: #fce9e3;
+  --accent-foreground: #1e282d;
+  --destructive: #dc2626;
+  --border: #e3e9e8;
+  --input: #d5e5e5;
+  --ring: #5e9999;
+  --chart-1: #2f7d7e;
+  --chart-2: #8fb9a8;
+  --chart-3: #f5af9a;
+  --chart-4: #efb622;
+  --chart-5: #5f8096;
   --radius: 0.75rem;
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.18 0.015 250);
-  --sidebar-primary: oklch(0.52 0.13 195);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.95 0.025 195);
-  --sidebar-accent-foreground: oklch(0.26 0.07 195);
-  --sidebar-border: oklch(0.92 0.006 240);
-  --sidebar-ring: oklch(0.52 0.13 195);
+  --sidebar: #fdfdfc;
+  --sidebar-foreground: #515b60;
+  --sidebar-primary: #2f7d7e;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fce9e3;
+  --sidebar-accent-foreground: #1e282d;
+  --sidebar-border: #f6f4f4;
+  --sidebar-ring: #5e9999;
+
+  /* Custom theme tokens for subtle elevated surfaces */
+  --bh-teal: #2f7d7e;
+  --bh-teal-hover: #236a6c;
+  --bh-teal-soft: #e9f3f2;
+  --bh-sage-panel: #e9f1ee;
+  --bh-sage-well: #f4f8f6;
+  --bh-blush: #fce9e3;
+  --bh-coral: #ff6f61;
+  --bh-ink-body: #515b60;
+  --bh-ink-muted: #7d8488;
 }
 
 .dark {
-  --background: oklch(0.14 0.012 250);
-  --foreground: oklch(0.97 0.005 240);
-  --card: oklch(0.185 0.014 250);
-  --card-foreground: oklch(0.97 0.005 240);
-  --popover: oklch(0.185 0.014 250);
-  --popover-foreground: oklch(0.97 0.005 240);
-  --primary: oklch(0.66 0.13 190);
-  --primary-foreground: oklch(0.13 0.02 200);
-  --secondary: oklch(0.24 0.02 245);
-  --secondary-foreground: oklch(0.95 0.005 240);
-  --muted: oklch(0.23 0.015 250);
-  --muted-foreground: oklch(0.68 0.015 245);
-  --accent: oklch(0.25 0.035 195);
-  --accent-foreground: oklch(0.92 0.03 190);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.66 0.13 190);
-  --chart-1: oklch(0.68 0.14 190);
-  --chart-2: oklch(0.68 0.15 245);
-  --chart-3: oklch(0.7 0.15 155);
-  --chart-4: oklch(0.76 0.15 70);
-  --chart-5: oklch(0.7 0.17 340);
-  --sidebar: oklch(0.175 0.014 250);
-  --sidebar-foreground: oklch(0.96 0.005 240);
-  --sidebar-primary: oklch(0.66 0.13 190);
-  --sidebar-primary-foreground: oklch(0.13 0.02 200);
-  --sidebar-accent: oklch(0.24 0.03 195);
-  --sidebar-accent-foreground: oklch(0.92 0.03 190);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.66 0.13 190);
+  --background: #10181a;
+  --foreground: #f1f5f4;
+  --card: #172327;
+  --card-foreground: #f1f5f4;
+  --popover: #172327;
+  --popover-foreground: #f1f5f4;
+  --primary: #3ca2a3;
+  --primary-foreground: #0d1819;
+  --secondary: #1e3336;
+  --secondary-foreground: #9fd7d4;
+  --muted: #1b2a2e;
+  --muted-foreground: #93aab3;
+  --accent: #3a2924;
+  --accent-foreground: #fce9e3;
+  --destructive: #ef5350;
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: #3ca2a3;
+  --chart-1: #3ca2a3;
+  --chart-2: #8fb9a8;
+  --chart-3: #f5af9a;
+  --chart-4: #f2c144;
+  --chart-5: #7ca3b8;
+  --sidebar: #131d20;
+  --sidebar-foreground: #c7d4d8;
+  --sidebar-primary: #3ca2a3;
+  --sidebar-primary-foreground: #0d1819;
+  --sidebar-accent: #3a2924;
+  --sidebar-accent-foreground: #fce9e3;
+  --sidebar-border: rgba(255, 255, 255, 0.07);
+  --sidebar-ring: #3ca2a3;
+
+  --bh-teal: #3ca2a3;
+  --bh-teal-hover: #338c8d;
+  --bh-teal-soft: #1a3335;
+  --bh-sage-panel: #172729;
+  --bh-sage-well: #1b2a2e;
+  --bh-blush: #3a2924;
+  --bh-coral: #ff857a;
+  --bh-ink-body: #c7d4d8;
+  --bh-ink-muted: #8fa3ac;
 }
 
 @layer base {
@@ -124,9 +147,12 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-manrope;
   }
-  html {
-    @apply font-sans;
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-nunito;
   }
 }

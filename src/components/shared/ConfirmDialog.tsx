@@ -1,15 +1,7 @@
 'use client';
 
-import { AlertTriangle, Loader2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+import { Loader2, Trash2 } from 'lucide-react';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -34,37 +26,43 @@ export function ConfirmDialog({
 }: ConfirmDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-destructive/10 text-destructive">
-              <AlertTriangle className="h-5 w-5" />
-            </div>
-            <DialogTitle>{title}</DialogTitle>
+      <DialogContent
+        showCloseButton={false}
+        className="max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] gap-5 overflow-y-auto rounded-2xl border-0 bg-card p-5 text-foreground shadow-[0_20px_30px_rgba(0,0,0,0.12)] sm:max-w-md sm:p-6"
+      >
+        <div className="flex items-start gap-3.5 sm:gap-4">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-[14px] bg-[#fef2f2] text-[#dc2626] dark:bg-red-500/15 dark:text-red-400">
+            <Trash2 aria-hidden="true" className="size-5" strokeWidth={1.6} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <DialogTitle className="font-nunito text-xl font-bold leading-7 text-foreground">
+              {title}
+            </DialogTitle>
+            <p className="pt-1.5 font-manrope text-sm leading-5.5 text-muted-foreground">
+              {description}
+            </p>
           </div>
-          <DialogDescription className="pt-1 text-left">{description}</DialogDescription>
-        </DialogHeader>
+        </div>
 
-        <DialogFooter>
-          <Button
+        <div className="flex flex-col-reverse gap-2.5 border-t border-border pt-4 sm:flex-row sm:justify-end">
+          <button
             type="button"
-            variant="outline"
-            onClick={() => onOpenChange(false)}
             disabled={isLoading}
+            onClick={() => onOpenChange(false)}
+            className="w-full rounded-[14px] border border-border bg-card px-5 py-2.5 font-manrope text-sm font-semibold leading-5 text-muted-foreground transition-colors hover:bg-muted disabled:opacity-50 sm:w-auto"
           >
             {cancelLabel}
-          </Button>
-          <Button type="button" variant="destructive" onClick={onConfirm} disabled={isLoading}>
-            {isLoading ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                <span>Processing...</span>
-              </>
-            ) : (
-              confirmLabel
-            )}
-          </Button>
-        </DialogFooter>
+          </button>
+          <button
+            type="button"
+            disabled={isLoading}
+            onClick={onConfirm}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-[14px] bg-[#dc2626] px-5 py-2.5 font-manrope text-sm font-semibold leading-5 text-white transition-colors hover:bg-[#b91c1c] disabled:opacity-60 sm:w-auto"
+          >
+            {isLoading ? <Loader2 className="size-4 animate-spin" /> : null}
+            <span>{isLoading ? 'Processing...' : confirmLabel}</span>
+          </button>
+        </div>
       </DialogContent>
     </Dialog>
   );

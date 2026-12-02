@@ -1,39 +1,38 @@
-import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import type { PatientCondition, PatientGender } from '@/types/api';
 
 const CONDITION_STYLES: Record<PatientCondition, { label: string; className: string }> = {
   diabetes: {
     label: 'Diabetes',
-    className: 'bg-amber-500/15 text-amber-700 border-amber-500/25 dark:text-amber-300',
+    className: 'bg-[#fff9ed] text-[#b78b16] dark:bg-amber-500/15 dark:text-amber-300',
   },
   hypertension: {
     label: 'Hypertension',
-    className: 'bg-rose-500/15 text-rose-700 border-rose-500/25 dark:text-rose-300',
+    className: 'bg-[#fce9e3] text-[#a35344] dark:bg-rose-500/15 dark:text-rose-300',
   },
   cardiac: {
     label: 'Cardiac',
-    className: 'bg-red-500/15 text-red-700 border-red-500/25 dark:text-red-300',
+    className: 'bg-[#fef2f2] text-[#dc2626] dark:bg-red-500/15 dark:text-red-300',
   },
   asthma: {
     label: 'Asthma',
-    className: 'bg-sky-500/15 text-sky-700 border-sky-500/25 dark:text-sky-300',
+    className: 'bg-[#e9f3f2] text-[#2f7d7e] dark:bg-teal-500/15 dark:text-teal-300',
   },
   fracture: {
     label: 'Fracture',
-    className: 'bg-orange-500/15 text-orange-700 border-orange-500/25 dark:text-orange-300',
+    className: 'bg-[#fff7ed] text-[#c26321] dark:bg-orange-500/15 dark:text-orange-300',
   },
   infection: {
     label: 'Infection',
-    className: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/25 dark:text-emerald-300',
+    className: 'bg-[#edf7ef] text-[#358a44] dark:bg-emerald-500/15 dark:text-emerald-300',
   },
   cancer: {
     label: 'Cancer',
-    className: 'bg-purple-500/15 text-purple-700 border-purple-500/25 dark:text-purple-300',
+    className: 'bg-[#f5f3ff] text-[#6d4cb5] dark:bg-purple-500/15 dark:text-purple-300',
   },
   other: {
     label: 'Other',
-    className: 'bg-slate-500/15 text-slate-700 border-slate-500/25 dark:text-slate-300',
+    className: 'bg-[#f4f8f6] text-[#607d8b] dark:bg-slate-500/15 dark:text-slate-300',
   },
 };
 
@@ -46,9 +45,15 @@ export function ConditionBadge({
 }) {
   const config = CONDITION_STYLES[condition] ?? CONDITION_STYLES.other;
   return (
-    <Badge variant="outline" className={cn('font-medium', config.className, className)}>
+    <span
+      className={cn(
+        'inline-flex items-center rounded-full px-2.5 py-0.5 font-manrope text-xs font-semibold leading-4',
+        config.className,
+        className
+      )}
+    >
       {config.label}
-    </Badge>
+    </span>
   );
 }
 
