@@ -129,7 +129,10 @@ export function EditPatientDialog({
               {...register('name')}
             />
             {errors.name ? (
-              <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
+              <span
+                role="alert"
+                className="mt-1 block text-xs font-medium text-[#c94f45] dark:text-red-400"
+              >
                 {errors.name.message}
               </span>
             ) : null}
@@ -174,7 +177,7 @@ export function EditPatientDialog({
               }}
             />
             {errors.doctor ? (
-              <p role="alert" className="text-xs font-medium text-[#c94f45]">
+              <p role="alert" className="text-xs font-medium text-[#c94f45] dark:text-red-400">
                 {errors.doctor.message}
               </p>
             ) : null}
@@ -197,7 +200,10 @@ export function EditPatientDialog({
                 {...register('age', { valueAsNumber: true })}
               />
               {errors.age ? (
-                <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
+                <span
+                  role="alert"
+                  className="mt-1 block text-xs font-medium text-[#c94f45] dark:text-red-400"
+                >
                   {errors.age.message}
                 </span>
               ) : null}
@@ -299,7 +305,10 @@ export function EditPatientDialog({
                 {...register('phone')}
               />
               {errors.phone ? (
-                <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
+                <span
+                  role="alert"
+                  className="mt-1 block text-xs font-medium text-[#c94f45] dark:text-red-400"
+                >
                   {errors.phone.message}
                 </span>
               ) : null}
@@ -319,7 +328,10 @@ export function EditPatientDialog({
                 {...register('email')}
               />
               {errors.email ? (
-                <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
+                <span
+                  role="alert"
+                  className="mt-1 block text-xs font-medium text-[#c94f45] dark:text-red-400"
+                >
                   {errors.email.message}
                 </span>
               ) : null}
@@ -341,7 +353,10 @@ export function EditPatientDialog({
               {...register('notes')}
             />
             {errors.notes ? (
-              <span role="alert" className="mt-1 block text-xs font-medium text-[#c94f45]">
+              <span
+                role="alert"
+                className="mt-1 block text-xs font-medium text-[#c94f45] dark:text-red-400"
+              >
                 {errors.notes.message}
               </span>
             ) : null}

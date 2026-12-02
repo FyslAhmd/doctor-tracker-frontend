@@ -38,6 +38,13 @@ export function DashboardShell({ children }: DashboardShellProps) {
 
   return (
     <div className="flex h-dvh w-full overflow-hidden bg-background text-foreground">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:font-manrope focus:text-xs focus:font-semibold focus:text-primary-foreground focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+
       <div className="hidden h-dvh shrink-0 lg:flex">
         <Sidebar />
       </div>
@@ -45,7 +52,11 @@ export function DashboardShell({ children }: DashboardShellProps) {
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
 
-        <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 sm:p-6 xl:px-10 xl:py-6">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 outline-none sm:p-6 xl:px-10 xl:py-6"
+        >
           <div className="mx-auto w-full max-w-360 pb-8">
             {isLoading ? (
               <div className="space-y-6">

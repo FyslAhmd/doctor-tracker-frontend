@@ -1,5 +1,6 @@
 'use client';
 
+import { memo } from 'react';
 import Link from 'next/link';
 import { Eye, Pencil, Trash2, Users } from 'lucide-react';
 import { formatDate, getPersonInitials } from '@/lib/format';
@@ -13,7 +14,7 @@ interface DoctorTableProps {
   onDelete: (doctor: Doctor) => void;
 }
 
-export function DoctorTable({ doctors, isFetching, onEdit, onDelete }: DoctorTableProps) {
+function DoctorTableComponent({ doctors, isFetching, onEdit, onDelete }: DoctorTableProps) {
   return (
     <div className={cn('transition-opacity', isFetching ? 'opacity-65' : 'opacity-100')}>
       {/* Desktop Table */}
@@ -206,3 +207,5 @@ export function DoctorTable({ doctors, isFetching, onEdit, onDelete }: DoctorTab
     </div>
   );
 }
+
+export const DoctorTable = memo(DoctorTableComponent);

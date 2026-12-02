@@ -1,5 +1,6 @@
 'use client';
 
+import { memo } from 'react';
 import Link from 'next/link';
 import { Pencil, Trash2 } from 'lucide-react';
 import { ConditionBadge, GenderLabel } from '@/components/shared/StatusBadge';
@@ -14,7 +15,7 @@ interface PatientTableProps {
   onDelete: (patient: Patient) => void;
 }
 
-export function PatientTable({ patients, isFetching, onEdit, onDelete }: PatientTableProps) {
+function PatientTableComponent({ patients, isFetching, onEdit, onDelete }: PatientTableProps) {
   return (
     <div className={cn('transition-opacity', isFetching ? 'opacity-65' : 'opacity-100')}>
       {/* Desktop Table */}
@@ -199,3 +200,5 @@ export function PatientTable({ patients, isFetching, onEdit, onDelete }: Patient
     </div>
   );
 }
+
+export const PatientTable = memo(PatientTableComponent);
