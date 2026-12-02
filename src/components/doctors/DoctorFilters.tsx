@@ -147,7 +147,7 @@ export function DoctorFilters({
               if (val) onSortChange(val as DoctorSortOption);
             }}
           >
-            <SelectTrigger size="sm" aria-label="Sort doctors" className="h-8 w-[165px]">
+            <SelectTrigger size="sm" aria-label="Sort doctors" className="h-8 w-41.25">
               <SelectValue>{currentSortLabel}</SelectValue>
             </SelectTrigger>
             <SelectContent>

@@ -71,7 +71,7 @@ export function ConditionChart() {
       heightClassName="h-auto min-h-[340px]"
     >
       <div className="grid items-center gap-4 sm:grid-cols-2">
-        <div className="relative h-[260px] w-full">
+        <div className="relative h-65 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie

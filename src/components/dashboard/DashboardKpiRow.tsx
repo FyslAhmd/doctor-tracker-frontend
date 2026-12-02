@@ -14,7 +14,7 @@ export function DashboardKpiRow() {
     return (
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }, (_, i) => (
-          <Skeleton key={i} className="h-[126px] rounded-xl" />
+          <Skeleton key={i} className="h-31.5 rounded-xl" />
         ))}
       </div>
     );

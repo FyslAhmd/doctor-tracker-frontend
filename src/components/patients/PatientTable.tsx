@@ -54,7 +54,7 @@ export function PatientTable({ patients, isFetching, onEdit, onDelete }: Patient
                     <div className="min-w-0">
                       <p className="truncate font-medium text-foreground">{patient.name}</p>
                       {patient.notes ? (
-                        <p className="max-w-[210px] truncate text-xs text-muted-foreground">
+                        <p className="max-w-52.5 truncate text-xs text-muted-foreground">
                           {patient.notes}
                         </p>
                       ) : null}
@@ -86,7 +86,7 @@ export function PatientTable({ patients, isFetching, onEdit, onDelete }: Patient
                 </TableCell>
                 <TableCell className="text-xs text-muted-foreground">
                   <p>{patient.phone}</p>
-                  {patient.email ? <p className="max-w-[170px] truncate">{patient.email}</p> : null}
+                  {patient.email ? <p className="max-w-42.5 truncate">{patient.email}</p> : null}
                 </TableCell>
                 <TableCell className="text-xs text-muted-foreground">
                   {formatDate(patient.createdAt)}

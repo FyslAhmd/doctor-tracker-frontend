@@ -57,14 +57,14 @@ export function ChartCard({
             title="Widget unavailable"
             message={errorMessage ?? 'Could not load this chart.'}
             onRetry={onRetry}
-            className="min-h-[260px]"
+            className="min-h-65"
           />
         ) : isEmpty ? (
           <EmptyState
             icon={BarChart3}
             title="No data yet"
             description={emptyMessage}
-            className="min-h-[260px]"
+            className="min-h-65"
           />
         ) : (
           <div

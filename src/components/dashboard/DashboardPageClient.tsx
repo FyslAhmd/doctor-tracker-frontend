@@ -12,27 +12,27 @@ import { DashboardKpiRow } from './DashboardKpiRow';
 
 const TrendChart = dynamic(() => import('./TrendChart').then((mod) => mod.TrendChart), {
   ssr: false,
-  loading: () => <Skeleton className="h-[395px] w-full rounded-xl" />,
+  loading: () => <Skeleton className="h-98.75 w-full rounded-xl" />,
 });
 
 const PatientsPerDoctorChart = dynamic(
   () => import('./PatientsPerDoctorChart').then((mod) => mod.PatientsPerDoctorChart),
   {
     ssr: false,
-    loading: () => <Skeleton className="h-[425px] w-full rounded-xl" />,
+    loading: () => <Skeleton className="h-106.25 w-full rounded-xl" />,
   }
 );
 
 const ConditionChart = dynamic(() => import('./ConditionChart').then((mod) => mod.ConditionChart), {
   ssr: false,
-  loading: () => <Skeleton className="h-[425px] w-full rounded-xl" />,
+  loading: () => <Skeleton className="h-106.25 w-full rounded-xl" />,
 });
 
 const SpecializationChart = dynamic(
   () => import('./SpecializationChart').then((mod) => mod.SpecializationChart),
   {
     ssr: false,
-    loading: () => <Skeleton className="h-[405px] w-full rounded-xl" />,
+    loading: () => <Skeleton className="h-101.25 w-full rounded-xl" />,
   }
 );
 
