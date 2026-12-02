@@ -4,7 +4,6 @@ import type { ReactNode } from 'react';
 import { BarChart3 } from 'lucide-react';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 
@@ -38,18 +37,20 @@ export function ChartCard({
   children,
 }: ChartCardProps) {
   return (
-    <Card className="rounded-xl border-border shadow-2xs">
-      <CardHeader className="flex flex-col gap-3 pb-2 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0 space-y-1">
-          <CardTitle className="text-base font-semibold tracking-tight">{title}</CardTitle>
+    <section className="min-w-0 rounded-2xl border border-border bg-card p-5 shadow-[0_4px_8px_rgba(38,50,56,0.05)] sm:p-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0 space-y-0.5">
+          <h3 className="font-nunito text-lg font-semibold leading-7 text-foreground sm:text-xl">
+            {title}
+          </h3>
           {description ? (
-            <CardDescription className="text-xs">{description}</CardDescription>
+            <p className="font-manrope text-xs leading-5 text-muted-foreground">{description}</p>
           ) : null}
         </div>
         {action ? <div className="shrink-0">{action}</div> : null}
-      </CardHeader>
+      </div>
 
-      <CardContent className="pt-2">
+      <div className="mt-5">
         {isLoading ? (
           <Skeleton className={cn('w-full rounded-xl', heightClassName)} />
         ) : isError ? (
@@ -77,7 +78,7 @@ export function ChartCard({
             {children}
           </div>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   );
 }

@@ -1,72 +1,66 @@
 'use client';
 
+import { useState } from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
-import { useQueryClient } from '@tanstack/react-query';
-import { RefreshCw, Stethoscope, Users } from 'lucide-react';
+import { useIsFetching, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
+import { DoctorFormDialog } from '@/components/doctors/DoctorFormDialog';
 import { PageHeader } from '@/components/layout/PageHeader';
-import { Button, buttonVariants } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { dashboardKeys } from '@/hooks/useDashboard';
 import { DashboardKpiRow } from './DashboardKpiRow';
+import { DashboardQuickActions } from './DashboardQuickActions';
 
 const TrendChart = dynamic(() => import('./TrendChart').then((mod) => mod.TrendChart), {
   ssr: false,
-  loading: () => <Skeleton className="h-98.75 w-full rounded-xl" />,
+  loading: () => <Skeleton className="h-101.25 w-full rounded-2xl" />,
 });
 
 const PatientsPerDoctorChart = dynamic(
   () => import('./PatientsPerDoctorChart').then((mod) => mod.PatientsPerDoctorChart),
   {
     ssr: false,
-    loading: () => <Skeleton className="h-106.25 w-full rounded-xl" />,
+    loading: () => <Skeleton className="h-111.25 w-full rounded-2xl" />,
   }
 );
 
 const ConditionChart = dynamic(() => import('./ConditionChart').then((mod) => mod.ConditionChart), {
   ssr: false,
-  loading: () => <Skeleton className="h-106.25 w-full rounded-xl" />,
+  loading: () => <Skeleton className="h-111.25 w-full rounded-2xl" />,
 });
 
 const SpecializationChart = dynamic(
   () => import('./SpecializationChart').then((mod) => mod.SpecializationChart),
   {
     ssr: false,
-    loading: () => <Skeleton className="h-101.25 w-full rounded-xl" />,
+    loading: () => <Skeleton className="h-103.75 w-full rounded-2xl" />,
   }
 );
 
 export function DashboardPageClient() {
   const queryClient = useQueryClient();
+  const [addDoctorOpen, setAddDoctorOpen] = useState(false);
+  const fetchingDashboardCount = useIsFetching({ queryKey: dashboardKeys.all });
 
   const handleRefresh = () => {
     void queryClient.invalidateQueries({ queryKey: dashboardKeys.all });
+    toast.success('Refreshing clinical analytics...');
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <PageHeader
         title="Dashboard"
-        description="Real-time clinical operations overview aggregated from MongoDB."
-        actions={
-          <div className="flex flex-wrap items-center gap-2">
-            <Button variant="outline" size="sm" onClick={handleRefresh}>
-              <RefreshCw className="h-3.5 w-3.5" />
-              <span>Refresh</span>
-            </Button>
-            <Link href="/doctors" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
-              <Stethoscope className="h-3.5 w-3.5" />
-              <span>Doctors</span>
-            </Link>
-            <Link href="/patients" className={buttonVariants({ size: 'sm' })}>
-              <Users className="h-3.5 w-3.5" />
-              <span>Patients</span>
-            </Link>
-          </div>
-        }
+        description="Welcome back. Here's what's happening across your clinical platform today."
       />
 
       <DashboardKpiRow />
+
+      <DashboardQuickActions
+        onAddDoctor={() => setAddDoctorOpen(true)}
+        onRefresh={handleRefresh}
+        isRefreshing={fetchingDashboardCount > 0}
+      />
 
       <TrendChart />
 
@@ -76,6 +70,8 @@ export function DashboardPageClient() {
       </div>
 
       <SpecializationChart />
+
+      <DoctorFormDialog open={addDoctorOpen} onOpenChange={setAddDoctorOpen} />
     </div>
   );
 }
