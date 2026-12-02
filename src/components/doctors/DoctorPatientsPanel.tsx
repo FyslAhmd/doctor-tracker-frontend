@@ -191,7 +191,6 @@ export function DoctorPatientsPanel({ doctorId, doctorName }: DoctorPatientsPane
             isFetching ? 'opacity-65' : 'opacity-100'
           )}
         >
-          {/* Desktop Table */}
           <div className="hidden overflow-x-auto md:block">
             <table className="w-full border-separate border-spacing-0 text-left">
               <thead className="bg-muted">
@@ -269,7 +268,6 @@ export function DoctorPatientsPanel({ doctorId, doctorName }: DoctorPatientsPane
             </table>
           </div>
 
-          {/* Mobile Cards */}
           <div className="divide-y divide-border md:hidden">
             {patients.map((patient) => (
               <article key={patient._id} className="space-y-2.5 p-4">

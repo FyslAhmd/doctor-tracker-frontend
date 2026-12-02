@@ -17,7 +17,6 @@ interface DoctorTableProps {
 function DoctorTableComponent({ doctors, isFetching, onEdit, onDelete }: DoctorTableProps) {
   return (
     <div className={cn('transition-opacity', isFetching ? 'opacity-65' : 'opacity-100')}>
-      {/* Desktop Table */}
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full border-separate border-spacing-0 text-left">
           <thead className="bg-muted">
@@ -122,7 +121,6 @@ function DoctorTableComponent({ doctors, isFetching, onEdit, onDelete }: DoctorT
         </table>
       </div>
 
-      {/* Mobile Cards */}
       <div className="divide-y divide-border md:hidden">
         {doctors.map((doctor) => (
           <article key={doctor._id} className="space-y-3.5 p-4">

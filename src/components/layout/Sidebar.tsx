@@ -41,7 +41,6 @@ export function Sidebar({ onNavigate, className }: SidebarProps) {
         className
       )}
     >
-      {/* Brand Lockup */}
       <div className="relative flex h-28 shrink-0 items-center justify-center px-6">
         <BrandLogo href="/dashboard" size={92} onClick={onNavigate} />
         <span
@@ -50,7 +49,6 @@ export function Sidebar({ onNavigate, className }: SidebarProps) {
         />
       </div>
 
-      {/* Navigation Links */}
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-5 py-6">
         <nav aria-label="Main navigation" className="flex flex-col gap-2">
           <p className="px-2 font-nunito text-xs font-semibold tracking-wider text-muted-foreground uppercase">
@@ -90,7 +88,6 @@ export function Sidebar({ onNavigate, className }: SidebarProps) {
         </nav>
       </div>
 
-      {/* Footer Profile & Direct Logout */}
       <div className="relative flex shrink-0 flex-col gap-2 px-4 py-4">
         <span
           aria-hidden="true"

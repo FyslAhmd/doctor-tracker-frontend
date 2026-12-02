@@ -89,12 +89,10 @@ export function LoginForm() {
 
   return (
     <main className="relative flex min-h-dvh flex-col bg-background text-foreground xl:flex-row">
-      {/* Top-left brand logo */}
       <div className="z-20 flex items-center px-6 pt-5 sm:px-8 xl:absolute xl:top-6 xl:left-12 xl:p-0">
         <BrandLogo size={92} className="max-sm:scale-85 max-sm:origin-left" />
       </div>
 
-      {/* Left Column — Borderless Editorial Form */}
       <section className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 py-10 sm:px-10 xl:w-1/2 xl:py-16">
         <div className="w-full max-w-110">
           <div className="mb-8 text-center xl:mb-10">
@@ -190,7 +188,6 @@ export function LoginForm() {
             </button>
           </form>
 
-          {/* Demo Admin Credentials Convenience Pill */}
           <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-border bg-muted px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
               <p className="flex items-center gap-1.5 font-nunito text-xs font-bold tracking-wide text-foreground uppercase">
@@ -212,10 +209,8 @@ export function LoginForm() {
         </div>
       </section>
 
-      {/* Right Column — Floating Sage Editorial Panel */}
       <aside className="hidden p-8 xl:flex xl:w-1/2">
         <div className="relative flex w-full flex-col items-center justify-between overflow-hidden rounded-2xl bg-[#e9f1ee] px-10 py-12 shadow-[0_4px_20px_rgba(38,50,56,0.08)] dark:bg-[#162527]">
-          {/* Organic decorative botanical/clinical wave art */}
           <svg
             aria-hidden="true"
             viewBox="0 0 800 800"
@@ -237,7 +232,6 @@ export function LoginForm() {
             />
           </svg>
 
-          {/* Center Testimonial Carousel */}
           {slide ? (
             <div className="relative z-10 mx-auto my-auto max-w-lg text-center">
               <div

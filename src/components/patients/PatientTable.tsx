@@ -18,7 +18,6 @@ interface PatientTableProps {
 function PatientTableComponent({ patients, isFetching, onEdit, onDelete }: PatientTableProps) {
   return (
     <div className={cn('transition-opacity', isFetching ? 'opacity-65' : 'opacity-100')}>
-      {/* Desktop Table */}
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full border-separate border-spacing-0 text-left">
           <thead className="bg-muted">
@@ -127,7 +126,6 @@ function PatientTableComponent({ patients, isFetching, onEdit, onDelete }: Patie
         </table>
       </div>
 
-      {/* Mobile Card List */}
       <div className="divide-y divide-border md:hidden">
         {patients.map((patient) => (
           <article key={patient._id} className="space-y-3 p-4">
