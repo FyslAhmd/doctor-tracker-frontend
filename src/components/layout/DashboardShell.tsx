@@ -37,29 +37,29 @@ export function DashboardShell({ children }: DashboardShellProps) {
   }, [isError, clearUser, queryClient, router]);
 
   return (
-    <div className="flex min-h-screen bg-background">
-      <div className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:block lg:w-64">
+    <div className="flex h-dvh w-full overflow-hidden bg-background text-foreground">
+      <div className="hidden h-dvh shrink-0 lg:flex">
         <Sidebar />
       </div>
 
-      <div className="flex min-h-screen flex-1 flex-col lg:pl-64">
+      <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
-          <div className="mx-auto w-full max-w-7xl">
+        <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 sm:p-6 xl:px-10 xl:py-6">
+          <div className="mx-auto w-full max-w-360 pb-8">
             {isLoading ? (
               <div className="space-y-6">
                 <div className="space-y-2">
-                  <Skeleton className="h-8 w-48" />
-                  <Skeleton className="h-4 w-72" />
+                  <Skeleton className="h-9 w-52 rounded-xl" />
+                  <Skeleton className="h-4 w-80 rounded-lg" />
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  <Skeleton className="h-28 rounded-xl" />
-                  <Skeleton className="h-28 rounded-xl" />
-                  <Skeleton className="h-28 rounded-xl" />
-                  <Skeleton className="h-28 rounded-xl" />
+                <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+                  <Skeleton className="h-36 rounded-2xl" />
+                  <Skeleton className="h-36 rounded-2xl" />
+                  <Skeleton className="h-36 rounded-2xl" />
+                  <Skeleton className="h-36 rounded-2xl" />
                 </div>
-                <Skeleton className="h-72 rounded-xl" />
+                <Skeleton className="h-80 rounded-2xl" />
               </div>
             ) : (
               children

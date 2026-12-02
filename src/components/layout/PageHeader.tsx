@@ -24,21 +24,21 @@ export function PageHeader({
   className,
 }: PageHeaderProps) {
   return (
-    <div className={cn('space-y-2', className)}>
+    <header className={cn('space-y-2', className)}>
       {breadcrumbs && breadcrumbs.length > 0 ? (
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-1 text-xs text-muted-foreground"
+          className="flex flex-wrap items-center gap-1 font-manrope text-xs font-medium text-muted-foreground"
         >
           {breadcrumbs.map((crumb, index) => (
             <span key={`${crumb.label}-${index}`} className="inline-flex items-center gap-1">
-              {index > 0 ? <ChevronRight className="h-3.5 w-3.5" /> : null}
+              {index > 0 ? <ChevronRight className="size-3.5" /> : null}
               {crumb.href ? (
-                <Link href={crumb.href} className="transition-colors hover:text-foreground">
+                <Link href={crumb.href} className="transition-colors hover:text-primary">
                   {crumb.label}
                 </Link>
               ) : (
-                <span className="font-medium text-foreground">{crumb.label}</span>
+                <span className="font-semibold text-foreground">{crumb.label}</span>
               )}
             </span>
           ))}
@@ -47,11 +47,19 @@ export function PageHeader({
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h1>
-          {description ? <p className="mt-1 text-sm text-muted-foreground">{description}</p> : null}
+          <h1 className="font-nunito text-2xl font-bold leading-8 tracking-[-0.4px] text-foreground sm:text-[32px] sm:leading-10">
+            {title}
+          </h1>
+          {description ? (
+            <p className="mt-1 font-manrope text-sm leading-5.5 text-muted-foreground">
+              {description}
+            </p>
+          ) : null}
         </div>
-        {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
+        {actions ? (
+          <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>
+        ) : null}
       </div>
-    </div>
+    </header>
   );
 }
