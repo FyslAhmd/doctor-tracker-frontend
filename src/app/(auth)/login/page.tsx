@@ -8,15 +8,23 @@ export const metadata: Metadata = {
 };
 
 function LoginFormFallback() {
-  return <Skeleton className="h-[420px] w-full max-w-md rounded-2xl" />;
+  return (
+    <main className="flex min-h-dvh items-center justify-center bg-background px-6 py-12">
+      <div className="w-full max-w-110 space-y-5">
+        <Skeleton className="mx-auto h-10 w-48" />
+        <Skeleton className="mx-auto h-4 w-72" />
+        <Skeleton className="h-12 w-full rounded-xl" />
+        <Skeleton className="h-12 w-full rounded-xl" />
+        <Skeleton className="h-12 w-full rounded-xl" />
+      </div>
+    </main>
+  );
 }
 
 export default function LoginPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-background via-background to-accent/30 px-4 py-10">
-      <Suspense fallback={<LoginFormFallback />}>
-        <LoginForm />
-      </Suspense>
-    </main>
+    <Suspense fallback={<LoginFormFallback />}>
+      <LoginForm />
+    </Suspense>
   );
 }
