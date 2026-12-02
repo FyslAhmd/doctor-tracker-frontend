@@ -11,9 +11,9 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Button } from '@/components/ui/button';
 import { useDashboardTrends } from '@/hooks/useDashboard';
 import { getApiErrorMessage } from '@/lib/api';
+import { cn } from '@/lib/utils';
 import type { TrendPoint, TrendRange } from '@/types/dashboard';
 import { ChartCard } from './ChartCard';
 
@@ -38,13 +38,15 @@ function TrendTooltip({ active, payload }: CustomTooltipProps) {
   const point = payload[0]?.payload;
 
   return (
-    <div className="rounded-lg border border-border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-md">
-      <p className="font-semibold text-foreground">{point?.label ?? point?.date}</p>
+    <div className="rounded-xl border border-border bg-popover px-3.5 py-2.5 font-manrope text-xs text-popover-foreground shadow-[0_8px_20px_rgba(38,50,56,0.12)]">
+      <p className="font-nunito text-sm font-semibold text-foreground">
+        {point?.label ?? point?.date}
+      </p>
       <div className="mt-1.5 space-y-1">
         {payload.map((entry) => (
-          <div key={entry.name} className="flex items-center justify-between gap-4">
+          <div key={entry.name} className="flex items-center justify-between gap-5">
             <span className="flex items-center gap-1.5 text-muted-foreground">
-              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: entry.color }} />
+              <span className="size-2 rounded-full" style={{ backgroundColor: entry.color }} />
               {entry.name}
             </span>
             <span className="font-semibold text-foreground">{entry.value ?? 0}</span>
@@ -67,7 +69,7 @@ export function TrendChart() {
       title="Registrations Over Time"
       description={
         range === '12m'
-          ? 'Monthly patient and doctor registration volume over the last 12 months'
+          ? 'Monthly patient and doctor registration volume across the past 12 months'
           : `Daily patient and doctor registrations over the last ${range === '7d' ? '7' : '30'} days`
       }
       isLoading={isLoading}
@@ -82,19 +84,22 @@ export function TrendChart() {
         <div
           role="group"
           aria-label="Trend time range"
-          className="inline-flex items-center rounded-lg border border-border bg-muted/40 p-0.5"
+          className="inline-flex items-center rounded-xl border border-border bg-muted p-1"
         >
           {RANGE_OPTIONS.map((option) => (
-            <Button
+            <button
               key={option.value}
               type="button"
-              size="sm"
-              variant={range === option.value ? 'default' : 'ghost'}
               onClick={() => setRange(option.value)}
-              className="h-7 px-2.5 text-xs"
+              className={cn(
+                'rounded-lg px-3 py-1 font-manrope text-xs font-semibold transition-colors',
+                range === option.value
+                  ? 'bg-primary text-primary-foreground shadow-2xs'
+                  : 'text-muted-foreground hover:text-foreground'
+              )}
             >
               {option.label}
-            </Button>
+            </button>
           ))}
         </div>
       }
@@ -103,15 +108,15 @@ export function TrendChart() {
         <AreaChart data={series} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
           <defs>
             <linearGradient id="patientsAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#0d9488" stopOpacity={0.32} />
-              <stop offset="95%" stopColor="#0d9488" stopOpacity={0.02} />
+              <stop offset="5%" stopColor="#2f7d7e" stopOpacity={0.3} />
+              <stop offset="95%" stopColor="#2f7d7e" stopOpacity={0.02} />
             </linearGradient>
             <linearGradient id="doctorsAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.22} />
-              <stop offset="95%" stopColor="#3b82f6" stopOpacity={0.02} />
+              <stop offset="5%" stopColor="#8fb9a8" stopOpacity={0.28} />
+              <stop offset="95%" stopColor="#8fb9a8" stopOpacity={0.02} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" className="stroke-border/70" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" className="stroke-border/75" vertical={false} />
           <XAxis
             dataKey="label"
             tick={{ fontSize: 11 }}
@@ -134,19 +139,19 @@ export function TrendChart() {
             type="monotone"
             dataKey="patients"
             name="Patients"
-            stroke="#0d9488"
-            strokeWidth={2.2}
+            stroke="#2f7d7e"
+            strokeWidth={2.4}
             fill="url(#patientsAreaGrad)"
-            activeDot={{ r: 5 }}
+            activeDot={{ r: 5, fill: '#2f7d7e', strokeWidth: 2, stroke: '#ffffff' }}
           />
           <Area
             type="monotone"
             dataKey="doctors"
             name="Doctors"
-            stroke="#3b82f6"
-            strokeWidth={1.8}
+            stroke="#8fb9a8"
+            strokeWidth={2}
             fill="url(#doctorsAreaGrad)"
-            activeDot={{ r: 4 }}
+            activeDot={{ r: 4, fill: '#8fb9a8', strokeWidth: 2, stroke: '#ffffff' }}
           />
         </AreaChart>
       </ResponsiveContainer>

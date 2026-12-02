@@ -28,8 +28,8 @@ function SpecializationTooltip({ active, payload }: CustomTooltipProps) {
   if (!item) return null;
 
   return (
-    <div className="rounded-lg border border-border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-md">
-      <p className="font-semibold text-foreground">{item.specialization}</p>
+    <div className="rounded-xl border border-border bg-popover px-3.5 py-2.5 font-manrope text-xs text-popover-foreground shadow-[0_8px_20px_rgba(38,50,56,0.12)]">
+      <p className="font-nunito text-sm font-semibold text-foreground">{item.specialization}</p>
       <div className="mt-1.5 space-y-1">
         <p className="text-muted-foreground">
           Doctors: <span className="font-semibold text-foreground">{item.doctorCount}</span>
@@ -61,7 +61,7 @@ export function SpecializationChart() {
     >
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={items} margin={{ top: 10, right: 12, left: -12, bottom: 20 }}>
-          <CartesianGrid strokeDasharray="3 3" className="stroke-border/70" vertical={false} />
+          <CartesianGrid strokeDasharray="3 3" className="stroke-border/75" vertical={false} />
           <XAxis
             dataKey="specialization"
             tick={{ fontSize: 11 }}
@@ -92,14 +92,14 @@ export function SpecializationChart() {
           />
           <Tooltip
             content={<SpecializationTooltip />}
-            cursor={{ fill: 'rgba(59, 130, 246, 0.06)' }}
+            cursor={{ fill: 'rgba(47, 125, 126, 0.06)' }}
           />
           <Legend wrapperStyle={{ fontSize: '12px' }} />
           <Bar
             yAxisId="left"
             dataKey="doctorCount"
             name="Doctors"
-            fill="#3b82f6"
+            fill="#8fb9a8"
             radius={[6, 6, 0, 0]}
             maxBarSize={32}
           />
@@ -107,7 +107,7 @@ export function SpecializationChart() {
             yAxisId="right"
             dataKey="patientCount"
             name="Patients"
-            fill="#0d9488"
+            fill="#2f7d7e"
             radius={[6, 6, 0, 0]}
             maxBarSize={32}
           />
