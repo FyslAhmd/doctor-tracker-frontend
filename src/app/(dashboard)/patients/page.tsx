@@ -1,10 +1,16 @@
+import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { PatientsPageClient } from '@/components/patients/PatientsPageClient';
+import { TableSkeleton } from '@/components/shared/TableSkeleton';
+
+export const metadata: Metadata = {
+  title: 'Patients',
+};
+
 export default function PatientsPage() {
   return (
-    <main className="p-6">
-      <h1 className="text-2xl font-semibold tracking-tight">Patients</h1>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Patients management module will be implemented in Phase 9.
-      </p>
-    </main>
+    <Suspense fallback={<TableSkeleton rows={6} columns={6} />}>
+      <PatientsPageClient />
+    </Suspense>
   );
 }
