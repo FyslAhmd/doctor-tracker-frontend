@@ -10,7 +10,7 @@ import { useLogin } from '@/hooks/useAuth';
 import { loginSchema, type LoginFormValues } from '@/schemas/auth.schema';
 
 const DEMO_EMAIL = 'admin@doctortracker.com';
-const DEMO_PASSWORD = 'ChangeMe123!';
+const DEMO_PASSWORD = 'Admin@553632';
 
 interface ClinicalHighlight {
   quote: string;

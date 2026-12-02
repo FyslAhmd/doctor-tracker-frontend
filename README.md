@@ -9,7 +9,7 @@ Backend API repository: [FyslAhmd/doctor-tracker-backend](https://github.com/Fys
 - **Frontend (Vercel):** `TBD (update after Vercel deployment)`
 - **Backend API (Render):** `TBD (update after Render deployment)`
 - **Demo Admin Email:** `admin@doctortracker.com`
-- **Demo Admin Password:** `ChangeMe123!`
+- **Demo Admin Password:** `Admin@553632`
 
 > Note: The backend runs on Render's free tier and spins down after 15 minutes of inactivity. If the first login or dashboard load pauses for ~30–50 seconds, the API instance is waking up; subsequent requests respond normally.
 
@@ -102,7 +102,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open `http://localhost:3000/login` and sign in with `admin@doctortracker.com` / `ChangeMe123!` (or click **Fill Demo** on the login page).
+Open `http://localhost:3000/login` and sign in with `admin@doctortracker.com` / `Admin@553632` (or click **Fill Demo** on the login page).
 
 ### Environment Variables
 
@@ -124,7 +124,7 @@ Open `http://localhost:3000/login` and sign in with `admin@doctortracker.com` / 
 | `CLIENT_URL`          | `http://localhost:3000`   | Allowed CORS origin(s)         |
 | `COOKIE_SECURE`       | `false`                   | Set `true` in production HTTPS |
 | `SEED_ADMIN_EMAIL`    | `admin@doctortracker.com` | Seeded admin login             |
-| `SEED_ADMIN_PASSWORD` | `ChangeMe123!`            | Seeded admin password          |
+| `SEED_ADMIN_PASSWORD` | `Admin@553632`            | Seeded admin password          |
 
 ## API Overview
 
